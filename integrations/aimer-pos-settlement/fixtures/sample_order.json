@@ -1,0 +1,20 @@
+{
+  "order_id": "ord_882194",
+  "country": "us",
+  "currency": "USD",
+  "items": [
+    {
+      "id": "item_creator_course",
+      "name": "Creator Video Strategy Guide",
+      "amount_cents": 5000,
+      "taxable": true
+    },
+    {
+      "id": "item_creator_template",
+      "name": "Email Newsletter Starter Kit",
+      "amount_cents": 5000,
+      "taxable": true
+    }
+  ],
+  "payment_method": "card"
+}
