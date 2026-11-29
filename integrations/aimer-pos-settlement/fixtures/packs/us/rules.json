@@ -1,0 +1,29 @@
+{
+  "country": "us",
+  "name": "United States",
+  "currency": "USD",
+  "rules": [
+    {
+      "id": "us-sales-tax-benchmark",
+      "decision": "restaurant_gst_rate",
+      "rate": 0.0825,
+      "source_url": "https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "us-irs-form-8300-cash-threshold",
+      "decision": "cash_transaction_limit",
+      "max_single_cash_receipt_cents": 1000000,
+      "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/form-8300-and-reporting-cash-payments-of-over-10000",
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "us-card-processing-fee",
+      "decision": "payment_processor_fee",
+      "method": "card",
+      "fee_rate": 0.022,
+      "source_url": "https://www.federalreserve.gov/paymentsystems/regii-about.htm",
+      "checked_on": "2026-11-29"
+    }
+  ]
+}

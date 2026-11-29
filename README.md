@@ -694,6 +694,11 @@ print(f"Node Selector: {manifest['spec']['template']['spec']['nodeSelector']}")
 - **Human approval required**: Automated scripts never mutate business policies or route configurations directly. When an upstream content drift or hash divergence is detected, the run records unified diffs to `watch/<topic>/<YYYY-MM-DD>.json`, updates `watch/latest.json`, and opens an actionable GitHub Issue for an engineer to review and approve rule adjustments. If an upstream host is unreachable, the run captures the error gracefully and exits 0 to prevent spurious CI failures.
 - **Runtime freshness checks**: At startup, `llm_control_plane.watch.check_source_freshness()` verifies that production configurations do not lag unreviewed upstream changes beyond configurable age thresholds.
 
+## aimer-pos-settlement Integration
+
+Binds `llm-control-plane` agent tool pipelines with `aimer-pos-settlement` commerce and catalogue packs for tax-compliant POS settlement workflows.
+Run integration tests: `pytest tests/test_aimer_pos_integration.py`
+
 ---
 
 ## License
