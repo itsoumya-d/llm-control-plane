@@ -393,6 +393,16 @@ from .code_task_eval_harness import (
     TestCase,
     TestCaseResult,
 )
+from .collaborative_agent_workflow import (
+    CollaborativeWorkflowEngine,
+    CollaborativeWorkflowEvent,
+    CollaborativeWorkflowOutcome,
+    CollaborativeWorkflowStep,
+    StepExecutionError,
+    StepStatus,
+    StepType,
+    WorkflowValidationError,
+)
 from .complyadvantage_gtm_pipeline_orchestrator import (
     AccountTier,
     CrmWebhookSyncDispatcher,
@@ -560,6 +570,14 @@ from .telnyx_fraud_abuse_engine import (
 )
 
 __all__ = [
+    "CollaborativeWorkflowEngine",
+    "CollaborativeWorkflowEvent",
+    "CollaborativeWorkflowOutcome",
+    "CollaborativeWorkflowStep",
+    "StepExecutionError",
+    "StepStatus",
+    "StepType",
+    "WorkflowValidationError",
     "AccessDecisionTelemetry",
     "AnomalyDetectionResult",
     "ApprovalRequiredError",
