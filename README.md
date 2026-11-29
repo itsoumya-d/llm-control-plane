@@ -507,6 +507,75 @@ CI runs the suite on Python 3.9, 3.11, and 3.12, plus lint, coverage, and a pack
 
 ---
 
+## Collaborative Agent Workflow Engine
+
+Enables people and autonomous AI agents to collaborate seamlessly across structured business workflows, enforcing human-in-the-loop review gates, confidence-based escalation, and measurable outcome telemetry.
+
+### Key Capabilities
+
+- **Hybrid Orchestration**: Chains autonomous agent inference steps with explicit human approval checkpoints (`HUMAN_APPROVAL`, `HUMAN_REVIEW`, `VERIFICATION_GATE`).
+- **Confidence-Driven Escalation**: When agent model confidence falls below configurable thresholds, execution pauses into an `ESCALATED` state for human triage.
+- **Measurable Outcomes**: Computes end-to-end latency, cumulative token cost, completion ratios, and structured step outputs.
+- **Cryptographic Audit Chain**: Every step transition, agent output, and reviewer decision is appended to a SHA-256 hash-chained event log.
+
+### Runnable Example
+
+```python
+from llm_control_plane.collaborative_agent_workflow import (
+    CollaborativeWorkflowEngine,
+    StepType,
+    StepStatus,
+    WorkflowStep,
+)
+
+engine = CollaborativeWorkflowEngine(
+    workflow_id="wf-quote-001",
+    workflow_name="Enterprise Quote Automation",
+)
+
+# Step 1: Autonomous agent extracts deal terms
+engine.add_step(WorkflowStep(
+    step_id="extract_terms",
+    name="Extract Contract Terms",
+    step_type=StepType.AUTONOMOUS_AGENT,
+    handler=lambda ctx: {"contract_type": "ANNUAL", "amount": 50000, "confidence": 0.94, "cost_usd": 0.0012},
+    confidence_threshold=0.85,
+))
+
+# Step 2: Human finance checkpoint
+engine.add_step(WorkflowStep(
+    step_id="finance_approval",
+    name="VP Finance Approval",
+    step_type=StepType.HUMAN_APPROVAL,
+    required_role="FINANCE_VP",
+))
+
+# Run autonomous phase -> pauses at finance checkpoint
+status = engine.run()
+assert status == StepStatus.WAITING_FOR_HUMAN
+
+# Human reviews, optionally adjusts parameters, and approves
+final_status = engine.submit_human_decision(
+    step_id="finance_approval",
+    reviewer_id="vp_finance@company.internal",
+    approved=True,
+    modifications={"approved_discount": 0.08},
+    feedback="Approved with 8% upfront discount.",
+)
+assert final_status == StepStatus.COMPLETED
+
+outcome = engine.get_outcome()
+print(f"Workflow outcome: success={outcome.success}, cost=${outcome.total_cost_usd}, latency={outcome.total_latency_ms}ms")
+assert engine.verify_audit_chain() is True
+```
+
+### Limits and Not Covered Yet
+
+- Workflow execution is currently sequential and in-memory; asynchronous durable orchestrator backends (e.g. Temporal, Kafka event meshes) are not covered.
+- Branching DAG conditionals and parallel step forks are scheduled for a future iteration.
+
+---
+
 ## Limitations
 
 - Providers are fakes in tests and the demo. Real provider adapters are intentionally out of scope.
