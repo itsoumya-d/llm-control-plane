@@ -495,6 +495,54 @@ print(f"Archive Status: {report.status.value} (Score: {report.overall_score}/100
 
 ---
 
+## Commercial Operations AI Workflow Automator
+
+Automates administrative and commercial operations workflows such as insertion order review, budget discrepancy triage, creative compliance audit, and campaign flighting approvals with policy guardrails, automated risk scoring, human escalation gates, and cryptographic audit hashing.
+
+### Key Capabilities
+
+- **Automated Policy Enforcement**: Evaluates auto-approval budget ceilings, category-specific mandatory metadata, and prohibited compliance terms across commercial ops requests.
+- **Continuous Risk Scoring**: Dynamically calculates operational risk (0.0 to 1.0) based on spend exposure, new advertiser status, and discrepancy variance.
+- **Multi-State Decision Triaging**: Classifies workflows into `APPROVED_AUTOMATIC`, `ESCALATED_HUMAN_REVIEW` (when exceeding risk or policy bounds), or `REJECTED_POLICY_VIOLATION`.
+- **Cryptographic Audit Digest**: Computes a deterministic SHA-256 digest of decision inputs, risk scores, and execution steps for end-to-end audit compliance.
+
+### Runnable Example
+
+```python
+from llm_control_plane import (
+    CommercialOpsWorkflowAutomator,
+    OperationalTask,
+    WorkflowCategory,
+    WorkflowStatus,
+)
+
+automator = CommercialOpsWorkflowAutomator(
+    max_auto_approval_usd=25000.0,
+    max_acceptable_risk=0.35,
+)
+
+task = OperationalTask(
+    task_id="io-task-8812",
+    tenant_id="tenant-commercial",
+    category=WorkflowCategory.INSERTION_ORDER_REVIEW,
+    account_name="Global Healthcare Solutions",
+    amount_usd=12500.0,
+    metadata={"io_number": "IO-2026-GH1"},
+)
+
+report = automator.process_task(task)
+print(f"Status: {report.status.value}, Risk Score: {report.risk_score}")
+# Status: APPROVED_AUTOMATIC, Risk Score: 0.183
+print(f"Audit Digest: {report.audit_hash}")
+```
+
+### Limitations
+
+- Evaluates operational rules and risk thresholds in-memory; persistent queueing and CRM webhook integration should be connected via downstream message brokers.
+- Policy rule definitions are loaded at initialization; dynamic runtime updates without instantiating a new automator instance are scheduled for future iterations.
+
+---
+
 ## Testing
 
 ```bash
