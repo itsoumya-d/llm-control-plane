@@ -403,6 +403,14 @@ from .collaborative_agent_workflow import (
     StepType,
     WorkflowValidationError,
 )
+from .commercial_ops_automator import (
+    CommercialOpsWorkflowAutomator,
+    OperationalTask,
+    StepExecutionTrace,
+    WorkflowCategory,
+    WorkflowExecutionReport,
+    WorkflowStatus,
+)
 from .complyadvantage_gtm_pipeline_orchestrator import (
     AccountTier,
     CrmWebhookSyncDispatcher,
@@ -1060,4 +1068,10 @@ __all__ = [
     "EvaluationGrade",
     "TestCase",
     "TestCaseResult",
+    "CommercialOpsWorkflowAutomator",
+    "OperationalTask",
+    "StepExecutionTrace",
+    "WorkflowCategory",
+    "WorkflowExecutionReport",
+    "WorkflowStatus",
 ]
