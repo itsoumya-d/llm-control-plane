@@ -35,6 +35,13 @@ from llm_control_plane.inferact_vllm_cloud_orchestrator import (
     VLLMInferenceClusterStatus,
     VLLMNodeLifecycleState,
 )
+from llm_control_plane.kubernetes_agent_fleet_controller import (
+    DeploymentValidationResult,
+    KubernetesAgentFleetController,
+    KubernetesAgentSpec,
+    SpecValidationError,
+    UnsupportedCloudError,
+)
 from llm_control_plane.onehouse_k8s_lakehouse_operator import (
     LakehouseReconciliationStatus,
     LakehouseResourceLimits,
@@ -1074,4 +1081,9 @@ __all__ = [
     "WorkflowCategory",
     "WorkflowExecutionReport",
     "WorkflowStatus",
+    "DeploymentValidationResult",
+    "KubernetesAgentFleetController",
+    "KubernetesAgentSpec",
+    "SpecValidationError",
+    "UnsupportedCloudError",
 ]

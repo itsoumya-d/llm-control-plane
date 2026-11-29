@@ -624,6 +624,59 @@ assert engine.verify_audit_chain() is True
 
 ---
 
+## Kubernetes Agent Fleet Controller
+
+Provides Kubernetes-native specification validation, container security context enforcement, and multi-cloud topology planning (AWS EKS, GCP GKE, Azure AKS) for autonomous agent worker pods and LLM evaluation fleets.
+
+### Key Capabilities
+
+- **Security Invariant Enforcement**: Mandates non-root execution (`runAsNonRoot: true`, UID >= 10001), drops all Linux capabilities (`drop: ["ALL"]`), enforces read-only root filesystems (`readOnlyRootFilesystem: true`), and rejects privilege escalation (`allowPrivilegeEscalation: false`).
+- **Resource Limits & Parsing**: Validates Kubernetes millicore CPU specifications (`1000m`) and binary/decimal memory strings (`2Gi`, `4G`), with strict upper boundaries on GPU allocation (`nvidia.com/gpu`).
+- **Multi-Cloud Topology Planning**: Resolves target cloud provider constraints (AWS EKS, GCP GKE, Azure AKS) into node selectors and scheduling affinities (`eks.amazonaws.com/nodegroup`, `cloud.google.com/gke-nodepool`, `agentpool`).
+- **Zero-Dependency Generation**: Produces standard declarative `apps/v1` `Deployment` manifests with metadata labels, environment configs, and health probes without external orchestration frameworks.
+
+### Runnable Example
+
+```python
+from llm_control_plane.kubernetes_agent_fleet_controller import (
+    KubernetesAgentFleetController,
+)
+
+controller = KubernetesAgentFleetController(max_replicas=50, max_gpus=8)
+
+spec = {
+    "name": "eval-worker",
+    "image": "ghcr.io/internal/agent-worker:v1.2.0",
+    "namespace": "prod-agents",
+    "replicas": 3,
+    "cloud_provider": "aws",
+    "cpu_request": "1000m",
+    "cpu_limit": "2000m",
+    "memory_request": "2Gi",
+    "memory_limit": "4Gi",
+    "gpu_limit": 1,
+    "environment": {"LOG_LEVEL": "INFO", "WORKER_POOL": "evals"},
+    "labels": {"team": "ai-infra"},
+}
+
+# 1. Validate spec & security constraints
+result = controller.validate_spec(spec)
+assert result.is_valid is True
+assert len(result.security_violations) == 0
+
+# 2. Plan declarative Kubernetes deployment manifest
+manifest = controller.plan_deployment(spec)
+print(f"Generated Deployment: {manifest['metadata']['name']} (replicas={manifest['spec']['replicas']})")
+print(f"Node Selector: {manifest['spec']['template']['spec']['nodeSelector']}")
+```
+
+### Limits and Not Covered Yet
+
+- Dynamic Horizontal Pod Autoscaling (HPA) CRD generation and KEDA scaled objects are planned for a subsequent iteration.
+- Pod Disruption Budgets (PDB) and multi-region federation are managed at the cluster provisioning layer.
+
+---
+
 ## Limitations
 
 - Providers are fakes in tests and the demo. Real provider adapters are intentionally out of scope.
