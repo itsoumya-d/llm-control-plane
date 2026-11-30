@@ -677,6 +677,42 @@ print(f"Node Selector: {manifest['spec']['template']['spec']['nodeSelector']}")
 
 ---
 
+## Agentic Analytics Workflow Evaluator
+
+Operationalizes agentic workflows for autonomous analytics, pipeline synthesis, and growth experimentation. Verifies confidence intervals, detects insight hallucinations against raw event logs, enforces data lineage catalogs, and measures statistical uplift for A/B tests.
+
+### Runnable Example
+
+```python
+from llm_control_plane import AgenticAnalyticsWorkflowEvaluator, AnalyticsInsight
+
+evaluator = AgenticAnalyticsWorkflowEvaluator()
+
+# 1. Evaluate growth experiment uplift with Welch t-test
+report = evaluator.evaluate_experiment_uplift(
+    metric_name="onboarding_conversion",
+    baseline_events=[0.12, 0.11, 0.13, 0.12, 0.11],
+    treatment_events=[0.16, 0.17, 0.15, 0.16, 0.18],
+    alpha=0.05,
+)
+print(f"Uplift: {report.relative_uplift_pct:.1f}% (significant={report.is_significant})")
+
+# 2. Audit SQL data lineage and reject destructive clauses
+audit = evaluator.verify_lineage_traceability(
+    trace_id="tr-101",
+    sql_query="SELECT user_id, metric FROM analytics.events WHERE dt >= '2026-01-01'",
+    approved_catalogs=["analytics"],
+)
+assert audit.approved is True
+```
+
+### Limits and Not Covered Yet
+
+- Multi-armed bandit dynamic allocation and Bayesian quasi-experiments are planned for a subsequent iteration.
+- Direct Snowflake and BigQuery JDBC pushdown execution is managed by external execution runtimes.
+
+---
+
 ## Limitations
 
 - Providers are fakes in tests and the demo. Real provider adapters are intentionally out of scope.
