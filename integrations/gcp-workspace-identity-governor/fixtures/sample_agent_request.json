@@ -1,0 +1,11 @@
+{
+  "request_id": "req-agent-9921",
+  "user_email": "alice@corp.internal",
+  "ou_path": "/Engineering",
+  "license_tier": "GEMINI_ENTERPRISE",
+  "connector_type": "GOOGLE_DRIVE",
+  "service_account": "gemini-drive-sync@prod.iam.gserviceaccount.com",
+  "data_source": "drive://shared-drives/engineering-docs",
+  "sensitivity": "INTERNAL",
+  "cmek_key": null
+}

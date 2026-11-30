@@ -792,6 +792,11 @@ assert audit.approved is True
 Binds `llm-control-plane` agent tool pipelines with `aimer-pos-settlement` commerce and catalogue packs for tax-compliant POS settlement workflows.
 Run integration tests: `pytest tests/test_aimer_pos_integration.py`
 
+## gcp-workspace-identity-governor Integration
+
+Binds `llm-control-plane` gateway routing and agent runtime with `gcp-workspace-identity-governor` for least-privilege IAM, OU, and Gemini Enterprise governance.
+Run integration tests: `pytest tests/test_gcp_identity_adapter.py`
+
 ---
 
 ## License
