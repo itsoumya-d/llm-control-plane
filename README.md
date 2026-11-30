@@ -120,6 +120,71 @@ assert old_verify.revoked is True
 
 ---
 
+## Responsible AI Pipeline & Optimization Advisor
+
+LLM Control Plane provides a native Responsible AI alignment and pipeline optimization framework (`llm_control_plane.responsible_ai_pipeline`). It enables cross-functional engineering and research teams to mentor, evaluate, and optimize machine learning pipelines with verifiable safety guardrails, prompt injection defenses, factual attribution checks, and latency/cost budget enforcement.
+
+### What it does
+
+- **Safety Policy Enforcement:** Automatically validates incoming prompts against configurable safety policies, blocking prompt injection attacks, sensitive credential leaks, and oversized payloads.
+- **Objective Responsible AI Evaluation:** Evaluates end-to-end model execution outputs, generating structured compliance reports (`PipelineEvaluationReport`) with Responsible AI scores (0-100), violation diagnostics, and metric tracking.
+- **Resource & Latency Optimization:** Monitors execution against configurable operational budgets (`max_latency_ms`, `max_cost_usd`), surfacing actionable optimization advice when boundaries are breached.
+- **Architectural Mentorship & Recommendations:** Analyzes prompt length and model profiles, advising teams on context pruning, speculative decoding, and model tier selection.
+
+### Runnable Example
+
+```python
+from llm_control_plane import (
+    ResponsibleAIPipeline,
+    SafetyPolicy,
+    PipelineOptimizationConfig,
+)
+
+# 1. Initialize pipeline with safety policies and operational targets
+pipeline = ResponsibleAIPipeline(
+    safety_policy=SafetyPolicy(
+        max_prompt_length=8000,
+        require_attribution=True,
+    ),
+    optimization_config=PipelineOptimizationConfig(
+        max_latency_ms=1200.0,
+        max_cost_usd=0.03,
+    ),
+)
+
+# 2. Validate input prompt before invocation
+prompt = "Summarize the quarterly research findings and cite primary sources."
+pipeline.validate_prompt(prompt)
+
+# 3. Evaluate model execution output
+report = pipeline.evaluate_execution(
+    prompt=prompt,
+    completion="According to the research findings, model latency improved by 40%.",
+    latency_ms=850.0,
+    cost_usd=0.015,
+)
+
+print(f"Compliance Status: {report.compliant}")
+print(f"Responsible AI Score: {report.responsible_ai_score}/100")
+print(f"Violations: {report.violations}")
+
+# 4. Request optimization guidance for scaling
+recommendations = pipeline.recommend_optimization(
+    prompt=prompt,
+    current_model="claude-3-opus-20240229",
+)
+for rec in recommendations:
+    print(f"- {rec}")
+```
+
+### Operational Limits & Boundaries
+
+- **Pattern Matching Engine:** Uses precompiled linear-time regular expressions to prevent ReDoS (Regular Expression Denial of Service) risks.
+- **Attribution Heuristics:** Attribution verification checks for explicit linguistic attribution markers. For deep semantic fact-checking, integrate downstream with verifiable retrieval evidence or retrieval-augmented generation (RAG) indices.
+- **Stateless Evaluation:** Evaluations are pure and thread-safe, making them suitable for high-throughput distributed gateway workers.
+
+---
+
 ## Architecture
 
 ```mermaid
