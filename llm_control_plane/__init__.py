@@ -122,6 +122,20 @@ from .clickhouse_platform_auth import (
     ResourceType,
     SCIMUser,
 )
+from .clinical_telehealth_compliance_orchestrator import (
+    CareProvider,
+    CareSpecialty,
+    ClinicalComplianceError,
+    ClinicalEncounter,
+    ClinicalTelehealthComplianceOrchestrator,
+    EncounterStatus,
+    InvalidCredentialError,
+    InvalidEncounterStateError,
+    PatientConsentMissingError,
+    PatientProfile,
+    ProviderNotFoundError,
+    SanitizedEncounterRecord,
+)
 from .connectors import (
     ApprovalRequiredError,
     ConnectorError,
@@ -1134,4 +1148,16 @@ __all__ = [
     "TokenValidationError",
     "UnsupportedCloudError",
     "VerificationResult",
+    "CareProvider",
+    "CareSpecialty",
+    "ClinicalComplianceError",
+    "ClinicalEncounter",
+    "ClinicalTelehealthComplianceOrchestrator",
+    "EncounterStatus",
+    "InvalidCredentialError",
+    "InvalidEncounterStateError",
+    "PatientConsentMissingError",
+    "PatientProfile",
+    "ProviderNotFoundError",
+    "SanitizedEncounterRecord",
 ]
