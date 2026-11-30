@@ -69,6 +69,15 @@ from llm_control_plane.onehouse_k8s_lakehouse_operator import (
     TableServiceType,
     WorkerPodInstance,
 )
+from llm_control_plane.responsible_ai_pipeline import (
+    OptimizationConfigError,
+    PipelineEvaluationReport,
+    PipelineOptimizationConfig,
+    ResponsibleAIError,
+    ResponsibleAIPipeline,
+    SafetyPolicy,
+    SafetyPolicyViolationError,
+)
 
 from .anthropic_startup_applied_ai_platform import (
     CacheControlPoint,
@@ -603,6 +612,13 @@ from .telnyx_fraud_abuse_engine import (
 )
 
 __all__ = [
+    "ResponsibleAIPipeline",
+    "SafetyPolicy",
+    "PipelineOptimizationConfig",
+    "PipelineEvaluationReport",
+    "ResponsibleAIError",
+    "OptimizationConfigError",
+    "SafetyPolicyViolationError",
     "CollaborativeWorkflowEngine",
     "CollaborativeWorkflowEvent",
     "CollaborativeWorkflowOutcome",
