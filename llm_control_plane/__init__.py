@@ -29,6 +29,15 @@ from llm_control_plane.bitpanda_elastic_secops_platform import (
     SeverityLevel,
     SOARIncidentWorkflowManager,
 )
+from llm_control_plane.identity_access_manager import (
+    IdentityAccessManager,
+    IdentityError,
+    TokenExpiredError,
+    TokenPayload,
+    TokenRevokedError,
+    TokenValidationError,
+    VerificationResult,
+)
 from llm_control_plane.inferact_vllm_cloud_orchestrator import (
     ClusterNode,
     DeploymentPhase,
@@ -1098,8 +1107,15 @@ __all__ = [
     "WorkflowExecutionReport",
     "WorkflowStatus",
     "DeploymentValidationResult",
+    "IdentityAccessManager",
+    "IdentityError",
     "KubernetesAgentFleetController",
     "KubernetesAgentSpec",
     "SpecValidationError",
+    "TokenExpiredError",
+    "TokenPayload",
+    "TokenRevokedError",
+    "TokenValidationError",
     "UnsupportedCloudError",
+    "VerificationResult",
 ]

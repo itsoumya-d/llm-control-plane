@@ -63,6 +63,63 @@ LLM Control Plane includes an automated verify-and-repair engine (`llm_control_p
 
 ---
 
+## Identity & Access Management Service
+
+LLM Control Plane includes a zero-dependency, high-throughput identity and token management service (`llm_control_plane.identity_access_manager`) for authenticating gateway calls, enforcing least-privilege tenant access, managing token rotation, and blocking compromised sessions.
+
+### What it does
+
+- **OIDC/JWT Token Issuance:** Generates RFC 7519 compliant JSON Web Tokens with HS256 cryptographic signatures and unique cryptographically secure token identifiers (`jti`).
+- **Constant-Time Verification:** Employs `hmac.compare_digest` to defend against timing attacks during signature verification.
+- **Clock Skew Tolerance:** Validates `exp` and `iat` claims with configurable leeway (default 60 seconds) to tolerate multi-region server drift.
+- **Atomic Rotation & Replay Protection:** Rotates active tokens by revoking the old token ID and issuing a fresh cryptographic pair in one atomic operation; attempts to reuse rotated tokens are rejected.
+- **Immediate Revocation Blocklist:** Revokes compromised tokens by `jti` or raw token string with zero external network overhead, automatically pruning expired tokens to maintain bounded memory footprint.
+- **Upstream IdP Claim Federation:** Validates and maps enterprise identity claims (e.g. AWS Cognito, Keycloak, Okta) into control plane authorization roles.
+
+### Runnable Example
+
+```python
+from llm_control_plane import IdentityAccessManager
+
+# Initialize IAM engine with signing secret and issuer identity
+iam = IdentityAccessManager(
+    secret_key="production-hmac-sha256-signing-secret",
+    issuer="https://auth.llm-control-plane.internal",
+    default_ttl_seconds=3600,
+    clock_skew_seconds=60,
+)
+
+# 1. Issue an access token for an authenticated service / client
+token = iam.issue_token(
+    subject="svc_tenant_enterprise_01",
+    audience="llm-control-plane-api",
+    roles=["gateway.read", "gateway.execute"],
+    custom_claims={"tenant_id": "tenant-4421", "tier": "enterprise"},
+)
+
+# 2. Verify token validity and claims
+result = iam.verify_token(token, expected_audience="llm-control-plane-api")
+if result.valid:
+    print(f"Authenticated subject: {result.claims['sub']}")
+    print(f"Granted roles: {result.claims['roles']}")
+
+# 3. Rotate active token (revoking old token immediately)
+new_token, rotation_result = iam.rotate_token(token, expected_audience="llm-control-plane-api")
+
+# 4. Old token is now rejected due to replay defense
+old_verify = iam.verify_token(token, expected_audience="llm-control-plane-api")
+assert not old_verify.valid
+assert old_verify.revoked is True
+```
+
+### Operational Limits & Boundaries
+
+- **Signature Algorithm:** Standardized on `HS256` (HMAC with SHA-256) for microsecond verification latency without external public key fetching.
+- **Payload Size:** Rejects payloads exceeding 16KB to prevent memory exhaustion and DoS attacks.
+- **Revocation Storage:** Default implementation is thread-safe in-memory with automatic expiration pruning. Distributed multi-node deployments should synchronize the revocation blocklist via Redis or DynamoDB.
+
+---
+
 ## Architecture
 
 ```mermaid
