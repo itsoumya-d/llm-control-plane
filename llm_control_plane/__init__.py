@@ -1,5 +1,14 @@
 """LLM Control Plane: gateway, evaluations, cost attribution, and audit trails."""
 
+from llm_control_plane.agentic_analytics_evaluator import (
+    AgenticAnalyticsWorkflowEvaluator,
+    AnalyticsInsight,
+    ExperimentOutcome,
+    ExperimentUpliftReport,
+    TraceabilityAudit,
+    ValidationResult,
+    VerificationRule,
+)
 from llm_control_plane.archive_health import (
     ArchiveHealthPolicy,
     ArchiveHealthReport,
@@ -1047,6 +1056,13 @@ __all__ = [
     "FlexportAutonomousSupplyChainOrchestrator",
     "HumanInTheLoopTask",
     "ISO6346Validator",
+    "AgenticAnalyticsWorkflowEvaluator",
+    "AnalyticsInsight",
+    "ExperimentOutcome",
+    "ExperimentUpliftReport",
+    "TraceabilityAudit",
+    "ValidationResult",
+    "VerificationRule",
     "LogisticsDocumentType",
     "MultiProviderLLMGateway",
     "RegulatoryCustomsComplianceScreener",
