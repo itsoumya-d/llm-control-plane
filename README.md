@@ -862,6 +862,60 @@ Run integration tests: `pytest tests/test_aimer_pos_integration.py`
 Binds `llm-control-plane` gateway routing and agent runtime with `gcp-workspace-identity-governor` for least-privilege IAM, OU, and Gemini Enterprise governance.
 Run integration tests: `pytest tests/test_gcp_identity_adapter.py`
 
+## Clinical Telehealth Compliance Orchestrator
+
+Provides clinical consultation encounter scheduling, provider credential verification, deterministic HIPAA PHI redaction, and HL7 FHIR R4 Encounter resource generation with tamper-evident SHA-256 audit hashing.
+
+### Runnable Example
+
+```python
+from llm_control_plane.clinical_telehealth_compliance_orchestrator import (
+    CareProvider,
+    CareSpecialty,
+    ClinicalTelehealthComplianceOrchestrator,
+    PatientProfile,
+)
+
+orchestrator = ClinicalTelehealthComplianceOrchestrator()
+orchestrator.register_provider(
+    CareProvider(
+        provider_id="prov-001",
+        name="Dr. Sarah Johnson",
+        npi="1234567890",
+        specialties={CareSpecialty.OBGYN, CareSpecialty.FERTILITY},
+    )
+)
+
+patient = PatientProfile(
+    patient_id="pat-1029",
+    mrn="MRN998822",
+    age=31,
+    consent_provided=True,
+    primary_specialty=CareSpecialty.OBGYN,
+)
+
+encounter = orchestrator.schedule_encounter(
+    patient=patient,
+    specialty=CareSpecialty.OBGYN,
+    duration_minutes=30,
+)
+
+record = orchestrator.complete_encounter(
+    encounter_id=encounter.encounter_id,
+    consultation_notes="Patient DOB: 05/14/1993 seen for fertility consult. Phone 555-019-2831.",
+    icd10_codes=["Z31.41"],
+)
+
+print(record.sanitized_notes)
+# Patient [REDACTED_DOB] seen for fertility consult. Phone [REDACTED_PHONE].
+print(record.audit_hash)
+```
+
+### Limits and Not Covered Yet
+
+- In-memory encounter and provider registries; external relational persistence (PostgreSQL / DynamoDB) is managed via repository layer adapters.
+- Custom FHIR R4 extensions for jurisdiction-specific electronic health record (EHR) schemas require custom serialization handlers.
+
 ---
 
 ## License
