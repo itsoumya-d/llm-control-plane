@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "max_enterprise_licenses": 50,
+  "require_cmek_for_confidential": true,
+  "disallow_restricted_indexing": true,
+  "allowed_read_scopes": [
+    "roles/cloudaicompanion.dataViewer",
+    "roles/viewer",
+    "roles/secretmanager.secretAccessor"
+  ],
+  "disallowed_roles": [
+    "roles/owner",
+    "roles/editor",
+    "roles/resourcemanager.organizationAdmin"
+  ],
+  "service_accounts": {
+    "gemini-drive-sync@prod.iam.gserviceaccount.com": {
+      "roles": ["roles/cloudaicompanion.dataViewer"],
+      "ou_path": "/Engineering"
+    },
+    "gemini-slack-sync@prod.iam.gserviceaccount.com": {
+      "roles": ["roles/cloudaicompanion.dataViewer"],
+      "ou_path": "/Product"
+    },
+    "overprivileged-agent@prod.iam.gserviceaccount.com": {
+      "roles": ["roles/owner"],
+      "ou_path": "/Operations"
+    }
+  }
+}
