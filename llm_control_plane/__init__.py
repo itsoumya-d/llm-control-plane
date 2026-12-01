@@ -222,6 +222,18 @@ from .gpu_finops import (
     RightSizingRecommendation,
     SLISnapshot,
 )
+from .ground_truth_qa import (
+    DatasetQualityReport,
+    EvalBackendTimeoutError,
+    GroundTruthError,
+    LabeledSample,
+    PromptCandidateMetrics,
+    PromptEvalRunner,
+    RolloutDecision,
+    RolloutGateConfig,
+    audit_ground_truth_dataset,
+    evaluate_prompt_rollout,
+)
 from .lakehouse_analytics_engine import (
     MedallionLakehouseManager,
     MedallionRecord,
@@ -1160,4 +1172,14 @@ __all__ = [
     "PatientProfile",
     "ProviderNotFoundError",
     "SanitizedEncounterRecord",
+    "DatasetQualityReport",
+    "EvalBackendTimeoutError",
+    "GroundTruthError",
+    "LabeledSample",
+    "PromptCandidateMetrics",
+    "PromptEvalRunner",
+    "RolloutDecision",
+    "RolloutGateConfig",
+    "audit_ground_truth_dataset",
+    "evaluate_prompt_rollout",
 ]
