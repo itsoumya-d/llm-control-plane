@@ -957,6 +957,46 @@ print(f"Success: {result.success}, Target: {result.target_endpoint}, Circuit: {r
 
 ---
 
+## Ground-Truth Dataset Quality & Prompt Rollout Gate
+
+`llm_control_plane.ground_truth_qa` provides deterministic ground-truth quality controls and prompt lifecycle rollout gates before promoting LLM prompt candidates:
+- Audits labeled datasets for duplicate IDs, ontology version mismatches, invalid label vocabularies, and low inter-annotator agreement (quarantining noisy samples with explicit reasons).
+- Evaluates candidate prompt metrics via pluggable `EvalRunner` adapters against baseline accuracy, minimum sample counts, p95 latency bounds, and offline-to-production measurement-path drift.
+- Produces canonical SHA-256 dataset and rollout audit digests via `llm_control_plane.audit`.
+
+### Runnable Example
+
+```python
+from llm_control_plane import (
+    LabeledSample,
+    PromptCandidateMetrics,
+    audit_ground_truth_dataset,
+    evaluate_prompt_rollout,
+)
+
+samples = [
+    LabeledSample(
+        sample_id="s-001",
+        prompt="Classify structural defect in site frame 12.",
+        annotator_labels={"a1": "hazard", "a2": "hazard"},
+        ontology_version="v2",
+    )
+]
+report = audit_ground_truth_dataset(
+    samples,
+    expected_ontology_version="v2",
+    allowed_labels={"hazard", "compliant"},
+)
+print(report.accepted_ids, report.dataset_digest)
+```
+
+### Limits and Not Covered Yet
+
+- Annotator agreement currently evaluates per-sample consensus ratio; multi-class Fleiss' kappa weighting can be layered on top of `audit_ground_truth_dataset`.
+- External dataset storage (SQL/object stores) connects via `EvalRunner` adapters.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
