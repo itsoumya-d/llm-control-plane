@@ -918,6 +918,45 @@ print(record.audit_hash)
 
 ---
 
+## Cloud-Native Service Mesh Resilience Orchestrator
+
+Provides resilient multi-cloud service mesh routing, circuit breaker state management (CLOSED, OPEN, HALF_OPEN), adaptive failover retries, and Kubernetes health telemetry orchestration.
+
+### Runnable Example
+
+```python
+from llm_control_plane.cloud_mesh_resilience_orchestrator import (
+    CloudMeshResilienceOrchestrator,
+    EndpointSpec,
+    MeshRouteSpec,
+)
+
+orchestrator = CloudMeshResilienceOrchestrator()
+orchestrator.register_route(
+    MeshRouteSpec(
+        service_name="auth-api",
+        endpoints=[
+            EndpointSpec(endpoint_id="auth-pod-1", address="https://10.244.1.12:8443"),
+            EndpointSpec(endpoint_id="auth-pod-2", address="https://10.244.2.18:8443"),
+        ],
+        timeout_ms=500.0,
+        max_retries=1,
+        failure_threshold=3,
+        recovery_timeout_s=5.0,
+    )
+)
+
+result = orchestrator.dispatch_request("auth-api", {"token": "sess-xyz123"})
+print(f"Success: {result.success}, Target: {result.target_endpoint}, Circuit: {result.circuit_state}")
+```
+
+### Limits and Not Covered Yet
+
+- Endpoint discovery currently runs in-process; dynamic Kubernetes CoreDNS or Consul catalog watch integrations hook into `register_route`.
+- Circuit breakers use exponential single-probe recovery; dynamic sliding-window percentiles can be configured via metrics adapters.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
