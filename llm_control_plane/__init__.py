@@ -636,6 +636,15 @@ from .telnyx_fraud_abuse_engine import (
     ShadowModeEvaluator,
     TelnyxFraudDecisionEngine,
 )
+from .warehouse_conformance_gate import (
+    ColumnContract,
+    ConformanceTableContract,
+    ConformedBatchReport,
+    WarehouseConformanceError,
+    WarehouseSinkProtocol,
+    WarehouseSinkTimeoutError,
+    evaluate_conformed_batch,
+)
 
 __all__ = [
     "ResponsibleAIPipeline",
@@ -1182,4 +1191,11 @@ __all__ = [
     "RolloutGateConfig",
     "audit_ground_truth_dataset",
     "evaluate_prompt_rollout",
+    "ColumnContract",
+    "ConformanceTableContract",
+    "ConformedBatchReport",
+    "WarehouseConformanceError",
+    "WarehouseSinkProtocol",
+    "WarehouseSinkTimeoutError",
+    "evaluate_conformed_batch",
 ]

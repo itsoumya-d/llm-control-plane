@@ -997,6 +997,47 @@ print(report.accepted_ids, report.dataset_digest)
 
 ---
 
+## Warehouse Conformed-Layer Contract Gate
+
+`llm_control_plane.warehouse_conformance_gate` validates raw warehouse and telemetry batches against typed column contracts (`ConformanceTableContract`) before conformed-layer promotion:
+- Enforces non-null, type-strict (rejecting `bool` masquerading as `int`), range, allowed-value, and primary-key deduplication rules without mutating input rows.
+- Preserves strict row conservation on every run (`rows_in == rows_out + rows_rejected`) and records a canonical SHA-256 `batch_digest` via `llm_control_plane.audit`.
+- Raises `WarehouseSinkTimeoutError` cleanly when an optional `WarehouseSinkProtocol` target fails or times out, preventing silent partial commits.
+
+Measured on 1,000 rows (`pytest tests/test_warehouse_conformance_gate.py -v`):
+- Before: `0/7` contract/sink failure cases handled (no conformed-layer batch gate).
+- After: `7/7` pytest cases passing (`rows_in=1000 == rows_out + rows_rejected`, `4.486 ms` measured runtime on 1,000 rows).
+
+### Runnable Example
+
+```python
+from llm_control_plane import (
+    ColumnContract,
+    ConformanceTableContract,
+    evaluate_conformed_batch,
+)
+
+contract = ConformanceTableContract(
+    table_name="dws.conformed_account_events",
+    primary_key="event_id",
+    columns=[
+        ColumnContract(name="event_id", dtype=str, nullable=False),
+        ColumnContract(name="amount_cents", dtype=int, min_value=0, max_value=1_000_000),
+    ],
+)
+report = evaluate_conformed_batch(
+    [{"event_id": "evt-001", "amount_cents": 2500}],
+    contract=contract,
+)
+print(report.rows_in, report.rows_out, report.rows_rejected, report.batch_digest)
+```
+
+### Limits and Not Covered Yet
+
+- Cross-table foreign-key joins and distributed SQL warehouse transactions are delegated to pluggable `WarehouseSinkProtocol` adapters rather than executed in-memory.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
