@@ -443,6 +443,16 @@ from .binance_conversational_agent_orchestrator import (
     TradeStrategyProposal,
     TurnMessage,
 )
+from .canary_release_verifier import (
+    CanaryConfigError,
+    CanaryDecision,
+    CanarySloContract,
+    EnvironmentProbeProtocol,
+    ProbeTimeoutError,
+    RegionTarget,
+    run_canary_eval_suite,
+    verify_canary_rollout,
+)
 from .code_task_eval_harness import (
     CodeCandidateSubmission,
     CodeEvaluationReport,
@@ -1198,4 +1208,12 @@ __all__ = [
     "WarehouseSinkProtocol",
     "WarehouseSinkTimeoutError",
     "evaluate_conformed_batch",
+    "CanaryConfigError",
+    "CanaryDecision",
+    "CanarySloContract",
+    "EnvironmentProbeProtocol",
+    "ProbeTimeoutError",
+    "RegionTarget",
+    "run_canary_eval_suite",
+    "verify_canary_rollout",
 ]

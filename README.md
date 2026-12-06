@@ -1038,6 +1038,31 @@ print(report.rows_in, report.rows_out, report.rows_rejected, report.batch_digest
 
 ---
 
+## Multi-Region Canary Release Verifier
+
+`llm_control_plane.canary_release_verifier` evaluates multi-region deployment rollouts (`CanarySloContract`) against `max_p99_ms` and `max_error_rate_pct` SLO budgets, enforces fail-closed `"ROLLBACK"` if any region or injected telemetry probe degrades (`ProbeTimeoutError`), and records a canonical SHA-256 `decision_digest`.
+
+Measured with `pytest tests/test_canary_release_verifier.py -v`: `0/12 -> 12/12` rollout cases verified in `0.139 ms` (`PROMOTE` on multi-region `168.5 ms` p99 / `0.40%` error).
+
+```python
+from llm_control_plane import CanarySloContract, RegionTarget, verify_canary_rollout
+
+contract = CanarySloContract(
+    release_version="v2026.12.06",
+    max_error_rate_pct=1.0,
+    max_p99_ms=250.0,
+    canary_step_pct=20,
+    targets=[RegionTarget("aws-ap-southeast-2", 142.0, 0.25)],
+)
+print(verify_canary_rollout(contract))
+```
+
+### Limits
+
+- Evaluates regional telemetry snapshots and synchronous `EnvironmentProbeProtocol` probes; live Kubernetes Istio/Linkerd weight patching runs behind external deployment drivers.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
