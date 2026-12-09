@@ -234,6 +234,16 @@ from .ground_truth_qa import (
     audit_ground_truth_dataset,
     evaluate_prompt_rollout,
 )
+from .inference_pipeline import (
+    FeatureInferencePipeline,
+    InferenceFeatureRequest,
+    PipelineBackendError,
+    PipelineConfigError,
+    PipelineEvalComparison,
+    PipelineMonitorSnapshot,
+    ProviderCallResult,
+    benchmark_feature_pipeline,
+)
 from .lakehouse_analytics_engine import (
     MedallionLakehouseManager,
     MedallionRecord,
@@ -1216,4 +1226,12 @@ __all__ = [
     "RegionTarget",
     "run_canary_eval_suite",
     "verify_canary_rollout",
+    "FeatureInferencePipeline",
+    "InferenceFeatureRequest",
+    "PipelineBackendError",
+    "PipelineConfigError",
+    "PipelineEvalComparison",
+    "PipelineMonitorSnapshot",
+    "ProviderCallResult",
+    "benchmark_feature_pipeline",
 ]

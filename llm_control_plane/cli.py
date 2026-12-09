@@ -14,6 +14,7 @@ from typing import Sequence
 
 from .demo import build_demo_gateway, sample_dataset
 from .evals import ContainsScorer, EvalRunner, render_markdown
+from .inference_pipeline import benchmark_feature_pipeline
 from .verify_repair import repair_gateway_output, verify_gateway_output
 
 
@@ -151,6 +152,13 @@ def cmd_repair(
     return 0 if res.passed else 2
 
 
+def cmd_pipeline_eval() -> int:
+    """Runs the 12-case inference evaluation & failover monitoring benchmark."""
+    comp = benchmark_feature_pipeline()
+    print(json.dumps(comp.__dict__, indent=2))
+    return 0 if comp.pipeline_accuracy == 1.0 else 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="LLM Control Plane Agent Automation CLI")
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
@@ -177,6 +185,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     repair_parser.add_argument("--ledger", help="Path to JSONL audit ledger")
     repair_parser.add_argument("--apply", action="store_true", help="Explicit confirmation to write files")
 
+    subparsers.add_parser("pipeline-eval", help="Run inference evaluation and SLO monitoring benchmark")
+
     args = parser.parse_args(argv)
 
     if args.subcommand == "health":
@@ -189,6 +199,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_verify(args.input)
     if args.subcommand == "repair":
         return cmd_repair(args.input, args.output, args.ledger, args.apply)
+    if args.subcommand == "pipeline-eval":
+        return cmd_pipeline_eval()
 
     return 0
 

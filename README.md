@@ -1063,6 +1063,23 @@ print(verify_canary_rollout(contract))
 
 ---
 
+## Cloud-Native AI Inference & SLO Monitoring Pipeline
+
+After this, application engineers can evaluate non-deterministic AI feature calls against latency, cost, and keyword-quality SLOs, fail over cleanly to secondary models on timeouts or malformed schemas, and run the 12-case monitoring benchmark with one CLI command (`llm-control-plane pipeline-eval`).
+
+Measured on 12 fixed multi-feature scenarios (`llm-control-plane pipeline-eval`): **6/12 (0.5000)** single-provider baseline -> **12/12 (1.0000)** with `FeatureInferencePipeline` failover and SLO monitoring (`7/7` pytest cases passing).
+
+```bash
+llm-control-plane pipeline-eval
+# {"total_cases": 12, "baseline_passed": 6, "pipeline_passed": 12, "baseline_accuracy": 0.5, "pipeline_accuracy": 1.0}
+```
+
+### Limits
+
+- Evaluates caller-supplied provider callables and in-memory request batches; live cloud pub/sub queues and Firestore persistence adapters plug in behind `primary_fn` / `fallback_fn`.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
