@@ -15,6 +15,7 @@ from typing import Sequence
 from .demo import build_demo_gateway, sample_dataset
 from .evals import ContainsScorer, EvalRunner, render_markdown
 from .inference_pipeline import benchmark_feature_pipeline
+from .site_ops_gate import evaluate_site_ops_failures
 from .verify_repair import repair_gateway_output, verify_gateway_output
 
 
@@ -159,6 +160,13 @@ def cmd_pipeline_eval() -> int:
     return 0 if comp.pipeline_accuracy == 1.0 else 1
 
 
+def cmd_site_ops_eval() -> int:
+    """Runs the 12-case field telemetry hygiene & workflow gating benchmark."""
+    comp = evaluate_site_ops_failures()
+    print(json.dumps(comp.__dict__, indent=2))
+    return 0 if comp.handled_rate == 1.0 and comp.all_alerts_actionable else 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="LLM Control Plane Agent Automation CLI")
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
@@ -186,6 +194,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     repair_parser.add_argument("--apply", action="store_true", help="Explicit confirmation to write files")
 
     subparsers.add_parser("pipeline-eval", help="Run inference evaluation and SLO monitoring benchmark")
+    subparsers.add_parser("site-ops-eval", help="Run field telemetry hygiene and workflow gate benchmark")
 
     args = parser.parse_args(argv)
 
@@ -201,6 +210,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_repair(args.input, args.output, args.ledger, args.apply)
     if args.subcommand == "pipeline-eval":
         return cmd_pipeline_eval()
+    if args.subcommand == "site-ops-eval":
+        return cmd_site_ops_eval()
 
     return 0
 
