@@ -1080,6 +1080,18 @@ llm-control-plane pipeline-eval
 
 ---
 
+## Field-Site Telemetry & Workflow Gate
+
+Validates machine/sensor telemetry against **silent heartbeat**, **late ingestion lag**, and **garbage/non-finite metric** failures under a bounded queue (`collections.deque(maxlen=max_queue_size)`), emits alerts with operator `action_required` guidance, and gates `reporting`, `supplier_followup`, `order_status`, and `onboarding_playbook` workflows via an injected `workflow_fn` callable.
+
+```bash
+python3 -m llm_control_plane.cli site-ops-eval
+```
+
+Measured on the 12-case telemetry & queue-overflow suite (`evaluate_site_ops_failures()`): naive null-only filtering catches **1 / 12 (8.3%)** failures; `SiteOpsTelemetryGate` handles **12 / 12 (100.0%)** (`all_alerts_actionable: true`, `dropped_overflow_events: 1`).
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath

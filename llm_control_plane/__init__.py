@@ -382,6 +382,18 @@ from .singlestore_connector import (
     SingleStoreQueryTimeoutError,
     SingleStoreSecurityError,
 )
+from .site_ops_gate import (
+    SiteOpsBackendError,
+    SiteOpsConfigError,
+    SiteOpsEvalSnapshot,
+    SiteOpsFailureComparison,
+    SiteOpsTelemetryGate,
+    SiteWorkflowTask,
+    TelemetryAlert,
+    TelemetryReading,
+    WorkflowActionResult,
+    evaluate_site_ops_failures,
+)
 from .stream_realtime_messaging_orchestrator import (
     DeliveryState,
     PostgresEventPartitionManager,
@@ -1234,4 +1246,14 @@ __all__ = [
     "PipelineMonitorSnapshot",
     "ProviderCallResult",
     "benchmark_feature_pipeline",
+    "SiteOpsBackendError",
+    "SiteOpsConfigError",
+    "SiteOpsEvalSnapshot",
+    "SiteOpsFailureComparison",
+    "SiteOpsTelemetryGate",
+    "SiteWorkflowTask",
+    "TelemetryAlert",
+    "TelemetryReading",
+    "WorkflowActionResult",
+    "evaluate_site_ops_failures",
 ]
