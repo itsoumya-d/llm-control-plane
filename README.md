@@ -1092,6 +1092,22 @@ Measured on the 12-case telemetry & queue-overflow suite (`evaluate_site_ops_fai
 
 ---
 
+## Commerce ERP Sync Integration (`integrations/commerce-erp-sync`)
+
+`llm-control-plane` pairs policy-first catalog, currency, and stock validation with `commerce-erp-sync`'s public REST endpoints (`GET /health`, `POST /products/sync`, `POST /orders`, `POST /reconcile`) so malformed SKUs, negative minor-unit totals, and ERP drift are stopped with a deterministic SHA-256 audit digest before mutating state.
+
+Measured on the 12-case catalog and ERP reconciliation benchmark (`tests/test_commerce_erp_sync_integration.py`): raw passthrough catches **6/12 (0.5000)** -> `CommerceErpSyncAdapter` catches **12/12 (1.0000)** (`8/8` integration tests passing over a local HTTP test server).
+
+```bash
+PYTHONPATH=. python integrations/commerce-erp-sync/adapter.py && pytest tests/test_commerce_erp_sync_integration.py -v
+```
+
+### Limits
+
+- Targets `commerce-erp-sync`'s public JSON endpoints (`base_url` over HTTP or offline fixtures under `integrations/commerce-erp-sync/fixtures/`); authentication headers and live ERP database credentials stay outside the adapter.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath

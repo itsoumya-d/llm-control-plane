@@ -1,0 +1,38 @@
+{
+  "source_system": "shopify",
+  "country": "nl",
+  "currency": "EUR",
+  "records": [
+    {
+      "sku": "NL-DATA-101",
+      "title": "Edge Gateway Sensor Kit",
+      "price_cents": 12900,
+      "currency": "EUR",
+      "stock": 25
+    },
+    {
+      "sku": "NL-DATA-102",
+      "title": "Telemetry Storage Expansion",
+      "price_cents": 4900,
+      "currency": "EUR",
+      "stock": 60
+    }
+  ],
+  "order": {
+    "order_id": "ord-nl-9001",
+    "total_cents": 17800,
+    "currency": "EUR"
+  },
+  "erp": [
+    {
+      "sku": "NL-DATA-101",
+      "commerce_stock": 25,
+      "erp_stock": 25
+    },
+    {
+      "sku": "NL-DATA-102",
+      "commerce_stock": 60,
+      "erp_stock": 60
+    }
+  ]
+}
