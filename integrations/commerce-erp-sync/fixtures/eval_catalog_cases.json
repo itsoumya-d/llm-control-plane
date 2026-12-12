@@ -1,0 +1,121 @@
+[
+  {
+    "id": "ok-nl-single",
+    "expected_approved": true,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-1", "title": "Router", "price_cents": 5000, "currency": "EUR", "stock": 5}],
+      "erp": [{"sku": "SKU-1", "commerce_stock": 5, "erp_stock": 5}]
+    }
+  },
+  {
+    "id": "ok-nl-multi",
+    "expected_approved": true,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [
+        {"sku": "SKU-2", "title": "Cable", "price_cents": 900, "currency": "EUR", "stock": 40},
+        {"sku": "SKU-3", "title": "Switch", "price_cents": 19900, "currency": "EUR", "stock": 4}
+      ],
+      "erp": [
+        {"sku": "SKU-2", "commerce_stock": 40, "erp_stock": 40},
+        {"sku": "SKU-3", "commerce_stock": 4, "erp_stock": 4}
+      ]
+    }
+  },
+  {
+    "id": "ok-zero-price-promo",
+    "expected_approved": true,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-4", "title": "Sample Kit", "price_cents": 0, "currency": "EUR", "stock": 100}]
+    }
+  },
+  {
+    "id": "ok-order-attached",
+    "expected_approved": true,
+    "payload": {
+      "source_system": "woocommerce",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-5", "title": "Hub", "price_cents": 8500, "currency": "EUR", "stock": 12}],
+      "order": {"order_id": "ord-5", "total_cents": 8500}
+    }
+  },
+  {
+    "id": "ok-usd-matching",
+    "expected_approved": true,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "USD",
+      "records": [{"sku": "SKU-6", "title": "Sensor", "price_cents": 3200, "currency": "USD", "stock": 9}]
+    }
+  },
+  {
+    "id": "ok-zero-stock-backorder",
+    "expected_approved": true,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-7", "title": "Adapter", "price_cents": 1500, "currency": "EUR", "stock": 0}]
+    }
+  },
+  {
+    "id": "bad-empty-sku",
+    "expected_approved": false,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": " ", "title": "No SKU", "price_cents": 1200, "currency": "EUR", "stock": 3}]
+    }
+  },
+  {
+    "id": "bad-negative-price",
+    "expected_approved": false,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-8", "title": "Negative", "price_cents": -100, "currency": "EUR", "stock": 2}]
+    }
+  },
+  {
+    "id": "bad-negative-stock",
+    "expected_approved": false,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-9", "title": "Oversold", "price_cents": 2500, "currency": "EUR", "stock": -4}]
+    }
+  },
+  {
+    "id": "bad-currency-mismatch",
+    "expected_approved": false,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-10", "title": "FX Error", "price_cents": 2500, "currency": "GBP", "stock": 2}]
+    }
+  },
+  {
+    "id": "bad-negative-order-total",
+    "expected_approved": false,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-11", "title": "Meter", "price_cents": 3000, "currency": "EUR", "stock": 4}],
+      "order": {"order_id": "ord-11", "total_cents": -500}
+    }
+  },
+  {
+    "id": "bad-erp-reconcile-drift",
+    "expected_approved": false,
+    "payload": {
+      "source_system": "shopify",
+      "currency": "EUR",
+      "records": [{"sku": "SKU-12", "title": "Relay", "price_cents": 4200, "currency": "EUR", "stock": 15}],
+      "erp": [{"sku": "SKU-12", "commerce_stock": 15, "erp_stock": 11}]
+    }
+  }
+]
