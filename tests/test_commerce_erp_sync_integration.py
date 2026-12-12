@@ -20,6 +20,7 @@ def _load_adapter_module():
     if spec is None or spec.loader is None:
         raise FileNotFoundError(f"Missing adapter module at {ADAPTER_PATH}")
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
     return mod
 
