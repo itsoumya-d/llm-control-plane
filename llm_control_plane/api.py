@@ -8,6 +8,12 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
+from .component_quality_gate import (
+    ComponentGateError,
+    ComponentSpec,
+    QualityStandardPolicy,
+    evaluate_component_gate,
+)
 from .connectors import (
     ApprovalRequiredError,
     ConnectorNotFoundError,
@@ -139,6 +145,13 @@ class ReframerSynthesizeIn(BaseModel):
     study_id: str
     observations: List[QualitativeObservationIn]
     min_theme_size: int = 1
+
+
+class ComponentGateRequestIn(BaseModel):
+    component: Dict[str, Any]
+    max_p95_latency_ms: float = 500.0
+    max_cost_per_1k_usd: float = 5.0
+    min_unit_coverage_pct: float = 90.0
 
 
 SCORERS = {
@@ -369,6 +382,19 @@ def create_app(
             "total_observations": len(observations),
             "themes": themes,
         }
+
+    @app.post("/v1/quality/gate")
+    def verify_component_quality(body: ComponentGateRequestIn) -> Dict[str, Any]:
+        policy = QualityStandardPolicy(
+            max_p95_latency_ms=body.max_p95_latency_ms,
+            max_cost_per_1k_usd=body.max_cost_per_1k_usd,
+            min_unit_coverage_pct=body.min_unit_coverage_pct,
+        )
+        try:
+            report = evaluate_component_gate(ComponentSpec(**body.component), policy)
+        except (ComponentGateError, TypeError) as exc:
+            return JSONResponse({"error": str(exc)}, status_code=400)  # type: ignore[return-value]
+        return report.__dict__
 
     return app
 

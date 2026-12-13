@@ -1108,6 +1108,37 @@ PYTHONPATH=. python integrations/commerce-erp-sync/adapter.py && pytest tests/te
 
 ---
 
+## Component Quality Gate (`llm_control_plane.component_quality_gate`)
+
+Validates Python GenAI components against typed schema contracts, runtime payload types, p95 latency SLAs, cost budgets, test coverage/smoke checks, PII redaction, audit trails, and PR approval thresholds (`evaluate_component_gate`, `evaluate_component_batch`, `POST /v1/quality/gate`).
+
+Measured on the 12-case fixed evaluation suite (`run_quality_eval()`): naive presence checking scores **4 / 12 (`0.3333`)** -> `evaluate_component_gate` scores **12 / 12 (`1.0000`)**.
+
+```bash
+python3 -m llm_control_plane.component_quality_gate && pytest tests/test_component_quality_gate.py -v
+```
+
+```python
+from llm_control_plane import ComponentSpec, QualityStandardPolicy, evaluate_component_gate
+
+report = evaluate_component_gate(
+    ComponentSpec(
+        component_id="rag-summarizer", version="1.4.0", owner_team="platform-ai",
+        output_schema={"summary": "str", "confidence": "float"},
+        sample_payload={"summary": "ok", "confidence": 0.94},
+        p95_latency_ms=320.0, cost_per_1k_usd=1.25, unit_coverage_pct=92.5,
+    ),
+    QualityStandardPolicy(),
+)
+assert report.approved is True
+```
+
+### Limits
+
+- `output_schema` verifies flat field presence and scalar/collection Python runtime types (`str`, `int`, `float`, `bool`, `list`, `dict`), not nested JSON Schema Draft constraints; probes run synchronously via `ComponentProbeProtocol`.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath

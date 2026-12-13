@@ -515,6 +515,18 @@ from .complyadvantage_gtm_pipeline_orchestrator import (
     SignalType,
     TargetAccount,
 )
+from .component_quality_gate import (
+    BatchGateSummary,
+    ComponentGateError,
+    ComponentGateReport,
+    ComponentProbeProtocol,
+    ComponentProbeTimeoutError,
+    ComponentSpec,
+    QualityStandardPolicy,
+    evaluate_component_batch,
+    evaluate_component_gate,
+    run_quality_eval,
+)
 from .dataguard_compliance_orchestrator import (
     AIAuditAssessment,
     AuditChainBlock,
@@ -1256,4 +1268,14 @@ __all__ = [
     "TelemetryReading",
     "WorkflowActionResult",
     "evaluate_site_ops_failures",
+    "BatchGateSummary",
+    "ComponentGateError",
+    "ComponentGateReport",
+    "ComponentProbeProtocol",
+    "ComponentProbeTimeoutError",
+    "ComponentSpec",
+    "QualityStandardPolicy",
+    "evaluate_component_batch",
+    "evaluate_component_gate",
+    "run_quality_eval",
 ]
