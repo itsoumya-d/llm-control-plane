@@ -43,6 +43,12 @@ from .optimal_research_engine import (
     TreeTestTaskResult,
     UserResearchStudyManager,
 )
+from .triage_automation_advisor import (
+    AutomationPolicy,
+    TriageAutomationError,
+    TriageTicket,
+    recommend_automation_candidates,
+)
 from .types import ChatMessage, CompletionRequest, ProviderError, RateLimitExceeded
 
 
@@ -152,6 +158,14 @@ class ComponentGateRequestIn(BaseModel):
     max_p95_latency_ms: float = 500.0
     max_cost_per_1k_usd: float = 5.0
     min_unit_coverage_pct: float = 90.0
+
+
+class AutomationPlanRequestIn(BaseModel):
+    tickets: List[Dict[str, Any]]
+    min_recurrence: int = 2
+    min_avg_minutes: float = 15.0
+    max_escalation_rate: float = 0.6
+    allow_audit_mutation: bool = False
 
 
 SCORERS = {
@@ -395,6 +409,26 @@ def create_app(
         except (ComponentGateError, TypeError) as exc:
             return JSONResponse({"error": str(exc)}, status_code=400)  # type: ignore[return-value]
         return report.__dict__
+
+    @app.post("/v1/triage/automation-plan")
+    def plan_triage_automation(body: AutomationPlanRequestIn) -> Dict[str, Any]:
+        policy = AutomationPolicy(
+            min_recurrence=body.min_recurrence,
+            min_avg_minutes=body.min_avg_minutes,
+            max_escalation_rate=body.max_escalation_rate,
+            allow_audit_mutation=body.allow_audit_mutation,
+        )
+        try:
+            tickets = [TriageTicket(**t) for t in body.tickets]
+            plan = recommend_automation_candidates(tickets, policy)
+        except (TriageAutomationError, TypeError) as exc:
+            return JSONResponse({"error": str(exc)}, status_code=400)  # type: ignore[return-value]
+        return {
+            "total_tickets": plan.total_tickets,
+            "automatable_count": plan.automatable_count,
+            "top_pattern": plan.top_pattern,
+            "candidates": [c.__dict__ for c in plan.candidates],
+        }
 
     return app
 

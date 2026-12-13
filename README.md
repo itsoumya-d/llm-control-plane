@@ -1139,6 +1139,23 @@ assert report.approved is True
 
 ---
 
+## Triage Automation Advisor
+
+Groups repeat support tickets by pattern, ranks safe automation candidates across recurrence, duration, escalation, determinism, and audit gates, and runs fixture regressions (`llm_control_plane.triage_automation_advisor`, `POST /v1/triage/automation-plan`). On 12 eval cases (`run_triage_automation_eval()`): naive volume ranking **6 / 12 (`0.5000`)** -> `recommend_automation_candidates` **12 / 12 (`1.0000`)**.
+
+```python
+from llm_control_plane import AutomationPolicy, TriageTicket, recommend_automation_candidates
+plan = recommend_automation_candidates([
+    TriageTicket("INC-1", "sftp_csv_header_drift", "file_integration", "high", 35.0),
+    TriageTicket("INC-2", "sftp_csv_header_drift", "file_integration", "high", 45.0),
+], AutomationPolicy())
+assert plan.top_pattern == "sftp_csv_header_drift"
+```
+
+Limits: `verify_automation_build` runs synchronous fixture checks via `AutomationRunnerProtocol` rather than multi-step workflows.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
