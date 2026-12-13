@@ -680,6 +680,20 @@ from .telnyx_fraud_abuse_engine import (
     ShadowModeEvaluator,
     TelnyxFraudDecisionEngine,
 )
+from .triage_automation_advisor import (
+    AutomationBacklogPlan,
+    AutomationCandidate,
+    AutomationPolicy,
+    AutomationRunnerProtocol,
+    AutomationVerificationReport,
+    FixtureCase,
+    FixtureRunnerError,
+    TriageAutomationError,
+    TriageTicket,
+    recommend_automation_candidates,
+    run_triage_automation_eval,
+    verify_automation_build,
+)
 from .warehouse_conformance_gate import (
     ColumnContract,
     ConformanceTableContract,
@@ -1278,4 +1292,16 @@ __all__ = [
     "evaluate_component_batch",
     "evaluate_component_gate",
     "run_quality_eval",
+    "AutomationBacklogPlan",
+    "AutomationCandidate",
+    "AutomationPolicy",
+    "AutomationRunnerProtocol",
+    "AutomationVerificationReport",
+    "FixtureCase",
+    "FixtureRunnerError",
+    "TriageAutomationError",
+    "TriageTicket",
+    "recommend_automation_candidates",
+    "run_triage_automation_eval",
+    "verify_automation_build",
 ]
