@@ -1156,6 +1156,14 @@ Limits: `verify_automation_build` runs synchronous fixture checks via `Automatio
 
 ---
 
+## Document Grounding Bridge (`aeo_geo`)
+
+Together, `llm-control-plane` and `aeo_geo` verify LLM gateway outputs (`verify_gateway_output`) against crawled pages via `POST /api/ai-audit` and `/api/crawl-site`, lifting retrieval `recall@1=0.5000->1.0000` (`MRR=0.7500->1.0000`, `pytest -v tests/test_aeo_geo_integration.py`).
+Run: `PYTHONPATH=. python3 integrations/aeo_geo/example.py --aeo-geo-url http://127.0.0.1:3000` (see [`integrations/aeo_geo/README.md`](integrations/aeo_geo/README.md)).
+Limits: `pytest` integration tests run an offline stdlib HTTP stub rather than live Jina/Gemini endpoints.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
