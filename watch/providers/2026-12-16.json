@@ -4,7 +4,7 @@
   "url": "https://platform.openai.com/docs/models",
   "old_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
   "new_hash": "ad8c2c6f1cb7c99d9b08252747665e2ce09e7281bf984b0d1f18bfb14d856c65",
-  "detected_at": "2026-12-16T01:42:51.851979+00:00",
+  "detected_at": "2026-12-16T16:27:50.234318+00:00",
   "diff_lines": [
     "--- baseline",
     "+++ current",
