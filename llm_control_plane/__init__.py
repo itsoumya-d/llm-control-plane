@@ -69,6 +69,15 @@ from llm_control_plane.onehouse_k8s_lakehouse_operator import (
     TableServiceType,
     WorkerPodInstance,
 )
+from llm_control_plane.rag_guardrail_eval import (
+    CitationBackendError,
+    GuardrailInputError,
+    GuardrailPolicy,
+    RagGuardrailDecision,
+    RagTurnSpec,
+    evaluate_rag_turn,
+    run_rag_guardrail_eval,
+)
 from llm_control_plane.responsible_ai_pipeline import (
     OptimizationConfigError,
     PipelineEvaluationReport,
@@ -1304,4 +1313,11 @@ __all__ = [
     "recommend_automation_candidates",
     "run_triage_automation_eval",
     "verify_automation_build",
+    "CitationBackendError",
+    "GuardrailInputError",
+    "GuardrailPolicy",
+    "RagGuardrailDecision",
+    "RagTurnSpec",
+    "evaluate_rag_turn",
+    "run_rag_guardrail_eval",
 ]
