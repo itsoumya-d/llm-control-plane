@@ -1164,6 +1164,22 @@ Limits: `pytest` integration tests run an offline stdlib HTTP stub rather than l
 
 ---
 
+## RAG Guardrail & Tool-Call Evaluation Gate (`llm_control_plane.rag_guardrail_eval`)
+
+Enforces prompt-injection and credential redaction checks, citation-to-chunk grounding thresholds, fail-closed `source_verifier` calls, allowlisted bounded tool calls (`max_tool_calls`, shell-escape blocking), and tamper-evident `AuditLog` recording in one call (`evaluate_rag_turn`).
+
+Measured on the 12-case fixed evaluation suite (`python3 -m llm_control_plane.rag_guardrail_eval`): naive response-presence checks score **3 / 12** -> `evaluate_rag_turn` scores **12 / 12** (`7 / 7` tests passing in `pytest tests/test_rag_guardrail_eval.py -v`).
+
+```bash
+python3 -m llm_control_plane.rag_guardrail_eval && pytest tests/test_rag_guardrail_eval.py -v
+```
+
+### Limits
+
+- Uses deterministic lexical overlap for `grounding_score` and offline `source_verifier` hooks without calling live vector stores or judge LLMs.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
