@@ -1207,6 +1207,22 @@ python3 -m llm_control_plane.solution_design_gate && pytest tests/test_solution_
 
 ---
 
+## AI Assurance Evaluation & Cluster Service (`llm_control_plane.assurance_service`, `POST /v1/assurance/evaluate`)
+
+Evaluates multi-dimensional AI assurance suites (pass rate, robustness, p95 latency) alongside Kubernetes workload posture (`replicas`, `memory_mb`, non-root context, egress isolation), synchronous `cluster_probe` readiness checks, and structured `ui_telemetry` series for frontend dashboards.
+
+Measured on the 12-case evaluation suite (`python3 -m llm_control_plane.assurance_service`): naive mean pass-rate gating scores **5 / 12 (`0.4167`)** -> `evaluate_assurance_deployment` scores **12 / 12 (`1.0000`)** (`6 / 6` tests passing in `pytest tests/test_assurance_service.py -v`).
+
+```bash
+python3 -m llm_control_plane.assurance_service && pytest tests/test_assurance_service.py -v
+```
+
+### Limits
+
+- Runs synchronous workload spec checks and `cluster_probe` health hooks without invoking live Kubernetes APIs or Terraform provisioners directly.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
