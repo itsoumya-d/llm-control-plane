@@ -597,6 +597,20 @@ from .flowtraders_infra_platform_orchestrator import (
     TerraformModuleReconciler,
     TerraformModuleSpec,
 )
+from .governed_qe_release_gate import (
+    AutomationSuiteMetrics,
+    FunctionalSuiteMetrics,
+    GovernanceSignOff,
+    PerformanceRunMetrics,
+    QEEnvironmentProbeProtocol,
+    QEGateConfigError,
+    QEReleaseContract,
+    QEReleaseDecision,
+    QEReleasePolicy,
+    QEStageProbeError,
+    evaluate_qe_release_gate,
+    run_qe_governance_eval_suite,
+)
 from .moneybox_forward_deployed_ai_orchestrator import (
     AccountType,
     DeterministicWealthCalculator,
@@ -1320,4 +1334,16 @@ __all__ = [
     "RagTurnSpec",
     "evaluate_rag_turn",
     "run_rag_guardrail_eval",
+    "AutomationSuiteMetrics",
+    "FunctionalSuiteMetrics",
+    "GovernanceSignOff",
+    "PerformanceRunMetrics",
+    "QEEnvironmentProbeProtocol",
+    "QEGateConfigError",
+    "QEReleaseContract",
+    "QEReleaseDecision",
+    "QEReleasePolicy",
+    "QEStageProbeError",
+    "evaluate_qe_release_gate",
+    "run_qe_governance_eval_suite",
 ]

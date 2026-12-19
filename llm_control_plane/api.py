@@ -33,6 +33,16 @@ from .evals import (
     render_markdown,
 )
 from .gateway import LLMGateway
+from .governed_qe_release_gate import (
+    AutomationSuiteMetrics,
+    FunctionalSuiteMetrics,
+    GovernanceSignOff,
+    PerformanceRunMetrics,
+    QEGateConfigError,
+    QEReleaseContract,
+    QEReleasePolicy,
+    evaluate_qe_release_gate,
+)
 from .optimal_research_engine import (
     CardSortPlacement,
     QualitativeObservation,
@@ -166,6 +176,17 @@ class AutomationPlanRequestIn(BaseModel):
     min_avg_minutes: float = 15.0
     max_escalation_rate: float = 0.6
     allow_audit_mutation: bool = False
+
+
+class QEReleaseGateRequestIn(BaseModel):
+    release_id: str
+    domain: str
+    application_stack: str
+    functional: Dict[str, Any]
+    automation: Dict[str, Any]
+    performance: Dict[str, Any]
+    signoff: Optional[Dict[str, Any]] = None
+    policy: Optional[Dict[str, Any]] = None
 
 
 SCORERS = {
@@ -429,6 +450,24 @@ def create_app(
             "top_pattern": plan.top_pattern,
             "candidates": [c.__dict__ for c in plan.candidates],
         }
+
+    @app.post("/v1/qe/release-gate")
+    def evaluate_qe_release(body: QEReleaseGateRequestIn) -> Dict[str, Any]:
+        try:
+            contract = QEReleaseContract(
+                release_id=body.release_id,
+                domain=body.domain,
+                application_stack=body.application_stack,
+                functional=FunctionalSuiteMetrics(**body.functional),
+                automation=AutomationSuiteMetrics(**body.automation),
+                performance=PerformanceRunMetrics(**body.performance),
+                signoff=GovernanceSignOff(**body.signoff) if body.signoff else None,
+                policy=QEReleasePolicy(**body.policy) if body.policy else None,
+            )
+            decision = evaluate_qe_release_gate(contract)
+        except (QEGateConfigError, TypeError) as exc:
+            return JSONResponse({"error": str(exc)}, status_code=400)  # type: ignore[return-value]
+        return decision.__dict__
 
     return app
 
