@@ -1191,6 +1191,22 @@ python3 -m llm_control_plane.rag_guardrail_eval && pytest tests/test_rag_guardra
 
 ---
 
+## Solution Design & Prototyping Gate (`llm_control_plane.solution_design_gate`)
+
+Validates functional requirement-to-deliverable traceability, prototype latency/error/coverage budgets, regulated controls (`pii_redaction`, `rbac`, `audit_chain`), optional `architecture_probe` health checks, and tamper-evident `AuditLog` recording (`evaluate_solution_design`).
+
+Measured on the 12-case fixed evaluation suite (`python3 -m llm_control_plane.solution_design_gate`): naive spec-presence baseline scores **4 / 12 (`0.3333`)** -> `evaluate_solution_design` scores **12 / 12 (`1.0000`)** (`7 / 7` tests passing in `pytest tests/test_solution_design_gate.py -v`).
+
+```bash
+python3 -m llm_control_plane.solution_design_gate && pytest tests/test_solution_design_gate.py -v
+```
+
+### Limits
+
+- Verifies deliverable path presence and regulated control identifiers synchronously via `architecture_probe` without parsing downstream ASTs or calling live cloud endpoints.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
