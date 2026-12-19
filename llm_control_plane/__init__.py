@@ -87,6 +87,16 @@ from llm_control_plane.responsible_ai_pipeline import (
     SafetyPolicy,
     SafetyPolicyViolationError,
 )
+from llm_control_plane.solution_design_gate import (
+    ArchitectureProbeError,
+    DeliveryPolicy,
+    PrototypeMetrics,
+    SolutionReadinessReport,
+    SolutionSpec,
+    SolutionSpecError,
+    evaluate_solution_design,
+    run_solution_design_eval,
+)
 
 from .anthropic_startup_applied_ai_platform import (
     CacheControlPoint,
@@ -1346,4 +1356,12 @@ __all__ = [
     "QEStageProbeError",
     "evaluate_qe_release_gate",
     "run_qe_governance_eval_suite",
+    "ArchitectureProbeError",
+    "DeliveryPolicy",
+    "PrototypeMetrics",
+    "SolutionReadinessReport",
+    "SolutionSpec",
+    "SolutionSpecError",
+    "evaluate_solution_design",
+    "run_solution_design_eval",
 ]
