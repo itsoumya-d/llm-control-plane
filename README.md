@@ -1223,6 +1223,14 @@ python3 -m llm_control_plane.assurance_service && pytest tests/test_assurance_se
 
 ---
 
+## Entity-Embed-Eval Grounding Adapter (`integrations/entity-embed-eval/`)
+
+Together, `llm-control-plane` and `entity-embed-eval` score semantic similarity via the `entity_embed_eval.cli` subprocess interface (`compare`, `benchmark`) and gate gateway envelopes (`verify_gateway_output`), printing `rows_in = rows_out + rows_rejected` and `run_ms` per run (`6 = 4 + 2` on the fixture suite, `7/7` offline tests passing).
+
+Run: `PYTHONPATH=. python3 integrations/entity-embed-eval/example.py --cli-module entity_embed_eval.cli` (or offline: `pytest -v tests/test_entity_embed_eval_integration.py`).
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath

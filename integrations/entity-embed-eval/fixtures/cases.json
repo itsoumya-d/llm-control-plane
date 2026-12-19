@@ -1,0 +1,103 @@
+{
+  "min_similarity": 0.35,
+  "cases": [
+    {
+      "id": "npc-guard-01",
+      "query": "where is the north gate key stored",
+      "context": "the north gate key is stored inside the watchtower chest",
+      "gateway_payload": {
+        "text": "Check the watchtower chest for the north gate key.",
+        "provider": "fake",
+        "model": "npc-small",
+        "trace_id": "tr-npc-01",
+        "usage": { "prompt_tokens": 20, "completion_tokens": 12, "total_tokens": 32 },
+        "cost_usd": 0.0005,
+        "latency_ms": 14.2
+      }
+    },
+    {
+      "id": "npc-merchant-02",
+      "query": "daily timber output at the sawmill",
+      "context": "the sawmill daily timber output is forty planks",
+      "gateway_payload": {
+        "text": "The sawmill yields forty timber planks per day.",
+        "provider": "fake",
+        "model": "npc-small",
+        "trace_id": "tr-npc-02",
+        "usage": { "prompt_tokens": 22, "completion_tokens": 11, "total_tokens": 33 },
+        "cost_usd": 0.0005,
+        "latency_ms": 16.0
+      }
+    },
+    {
+      "id": "npc-lore-03",
+      "query": "who founded the harbor settlement",
+      "context": "captain mira founded the harbor settlement after the storm",
+      "gateway_payload": {
+        "text": "Captain Mira founded the harbor settlement.",
+        "provider": "fake",
+        "model": "npc-small",
+        "trace_id": "tr-npc-03",
+        "usage": { "prompt_tokens": 18, "completion_tokens": 9, "total_tokens": 27 },
+        "cost_usd": 0.0004,
+        "latency_ms": 12.1
+      }
+    },
+    {
+      "id": "npc-quest-04",
+      "query": "repair bridge before winter convoy arrives",
+      "context": "winter convoy arrives soon repair the eastern bridge first",
+      "gateway_payload": {
+        "text": "Repair the eastern bridge before the winter convoy arrives.",
+        "provider": "fake",
+        "model": "npc-small",
+        "trace_id": "tr-npc-04",
+        "usage": { "prompt_tokens": 24, "completion_tokens": 12, "total_tokens": 36 },
+        "cost_usd": 0.0006,
+        "latency_ms": 15.3
+      }
+    },
+    {
+      "id": "npc-offtopic-05",
+      "query": "what potion heals frostbite damage",
+      "context": "granite quarry output dropped due to broken crane cable",
+      "gateway_payload": {
+        "text": "Drink a warming tonic near a fire.",
+        "provider": "fake",
+        "model": "npc-small",
+        "trace_id": "tr-npc-05",
+        "usage": { "prompt_tokens": 19, "completion_tokens": 8, "total_tokens": 27 },
+        "cost_usd": 0.0004,
+        "latency_ms": 11.4
+      }
+    },
+    {
+      "id": "npc-badenv-06",
+      "query": "is the bakery open at dawn",
+      "context": "the bakery opens at dawn with fresh sourdough",
+      "gateway_payload": {
+        "text": "",
+        "provider": "",
+        "model": "npc-small",
+        "trace_id": "  bad-trace  ",
+        "usage": { "prompt_tokens": -2, "completion_tokens": 0, "total_tokens": 5 },
+        "cost_usd": -0.01,
+        "latency_ms": -3.0
+      }
+    }
+  ],
+  "benchmark_pairs": [
+    {
+      "entity_a": { "id": "q1", "text": "north gate key", "tags": ["world"] },
+      "entity_b": { "id": "d1", "text": "watchtower chest north gate key", "tags": ["world"] },
+      "is_relevant": true,
+      "category": "world_state"
+    },
+    {
+      "entity_a": { "id": "q2", "text": "sawmill timber output", "tags": ["economy"] },
+      "entity_b": { "id": "d2", "text": "frostbite healing potion", "tags": ["alchemy"] },
+      "is_relevant": false,
+      "category": "negative"
+    }
+  ]
+}
