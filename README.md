@@ -11,6 +11,17 @@ Most teams add a second model provider and discover, too late, that nobody owns 
 
 It is built as a reviewable engineering artifact, not a hosted product. The core has **zero runtime dependencies**; FastAPI is an optional adapter.
 
+## Benchmarks & Eval (`results/2026-12-19.md`)
+
+Run: `python3 eval/run_eval.py --out results/2026-12-19.md` (in-process overhead with zero-latency `FakeProvider`, Python 3.15.2 on macOS arm64):
+
+| Benchmark | Primary Metric | Secondary Metric | Status |
+|---|---|---|---|
+| Gateway routing (`2000` calls) | 21012.8 req/s | p50 0.042 ms / p95 0.068 ms / p99 0.145 ms | 8000 audit events |
+| Audit chain verification (`8000` events) | 32.23 ms total | 248233 events/s | valid |
+| Eval runner throughput (`300` cases) | 23910.2 cases/s | 12.55 ms total | deterministic FakeProvider |
+| Fixed accuracy eval (`ContainsScorer`) | 9/12 (75.0%) | 0.51 ms total | audit=valid |
+
 ---
 
 ## Verify-and-Repair Loop
