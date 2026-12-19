@@ -8,6 +8,13 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
+from .assurance_service import (
+    AssurancePolicy,
+    AssuranceSpec,
+    AssuranceSuiteResult,
+    OrchestrationSpec,
+    evaluate_assurance_deployment,
+)
 from .component_quality_gate import (
     ComponentGateError,
     ComponentSpec,
@@ -186,6 +193,14 @@ class QEReleaseGateRequestIn(BaseModel):
     automation: Dict[str, Any]
     performance: Dict[str, Any]
     signoff: Optional[Dict[str, Any]] = None
+    policy: Optional[Dict[str, Any]] = None
+
+
+class AssuranceEvaluateRequestIn(BaseModel):
+    evaluation_id: str
+    model_id: str
+    suites: List[Dict[str, Any]]
+    orchestration: Dict[str, Any]
     policy: Optional[Dict[str, Any]] = None
 
 
@@ -468,6 +483,21 @@ def create_app(
         except (QEGateConfigError, TypeError) as exc:
             return JSONResponse({"error": str(exc)}, status_code=400)  # type: ignore[return-value]
         return decision.__dict__
+
+    @app.post("/v1/assurance/evaluate")
+    def evaluate_assurance(body: AssuranceEvaluateRequestIn) -> Dict[str, Any]:
+        try:
+            spec = AssuranceSpec(
+                evaluation_id=body.evaluation_id,
+                model_id=body.model_id,
+                suites=[AssuranceSuiteResult(**s) for s in body.suites],
+                orchestration=OrchestrationSpec(**body.orchestration),
+                policy=AssurancePolicy(**body.policy) if body.policy else None,
+            )
+            report = evaluate_assurance_deployment(spec)
+        except (ValueError, TypeError) as exc:
+            return JSONResponse({"error": str(exc)}, status_code=400)  # type: ignore[return-value]
+        return report.__dict__
 
     return app
 

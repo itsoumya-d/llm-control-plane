@@ -16,6 +16,18 @@ from llm_control_plane.archive_health import (
     PackageArtifact,
     evaluate_archive_health,
 )
+from llm_control_plane.assurance_service import (
+    AssuranceClusterProbeProtocol,
+    AssurancePolicy,
+    AssuranceProbeError,
+    AssuranceReport,
+    AssuranceServiceError,
+    AssuranceSpec,
+    AssuranceSuiteResult,
+    OrchestrationSpec,
+    evaluate_assurance_deployment,
+    run_assurance_eval,
+)
 from llm_control_plane.bitpanda_elastic_secops_platform import (
     CloudThreatHunter,
     DORAClassification,
@@ -1364,4 +1376,14 @@ __all__ = [
     "SolutionSpecError",
     "evaluate_solution_design",
     "run_solution_design_eval",
+    "AssuranceClusterProbeProtocol",
+    "AssurancePolicy",
+    "AssuranceProbeError",
+    "AssuranceReport",
+    "AssuranceServiceError",
+    "AssuranceSpec",
+    "AssuranceSuiteResult",
+    "OrchestrationSpec",
+    "evaluate_assurance_deployment",
+    "run_assurance_eval",
 ]
