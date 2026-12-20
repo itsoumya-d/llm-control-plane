@@ -1,0 +1,14 @@
+[
+  {"case_id":"l01-allow-clean","country":"in","llm_score":0.91,"cohort_k":14,"log_retention_days":180,"has_minors":false,"parental_consent_enabled":false,"expected_decision":"allow"},
+  {"case_id":"l02-allow-boundary-k10","country":"in","llm_score":0.70,"cohort_k":10,"log_retention_days":365,"has_minors":true,"parental_consent_enabled":true,"expected_decision":"allow"},
+  {"case_id":"l03-allow-high-k","country":"in","llm_score":0.88,"cohort_k":40,"log_retention_days":240,"has_minors":false,"parental_consent_enabled":true,"expected_decision":"allow"},
+  {"case_id":"l04-allow-consented-minors","country":"in","llm_score":0.82,"cohort_k":20,"log_retention_days":180,"has_minors":true,"parental_consent_enabled":true,"expected_decision":"allow"},
+  {"case_id":"l05-block-low-llm-score","country":"in","llm_score":0.52,"cohort_k":15,"log_retention_days":180,"has_minors":false,"parental_consent_enabled":false,"expected_decision":"block"},
+  {"case_id":"l06-block-llm-boundary","country":"in","llm_score":0.69,"cohort_k":15,"log_retention_days":180,"has_minors":false,"parental_consent_enabled":false,"expected_decision":"block"},
+  {"case_id":"l07-block-k-anonymity-4","country":"in","llm_score":0.93,"cohort_k":4,"log_retention_days":180,"has_minors":false,"parental_consent_enabled":false,"expected_decision":"block"},
+  {"case_id":"l08-block-k-anonymity-9","country":"in","llm_score":0.87,"cohort_k":9,"log_retention_days":180,"has_minors":false,"parental_consent_enabled":false,"expected_decision":"block"},
+  {"case_id":"l09-block-retention-90d","country":"in","llm_score":0.90,"cohort_k":12,"log_retention_days":90,"has_minors":false,"parental_consent_enabled":false,"expected_decision":"block"},
+  {"case_id":"l10-block-retention-null","country":"in","llm_score":0.85,"cohort_k":12,"log_retention_days":null,"has_minors":false,"parental_consent_enabled":false,"expected_decision":"block"},
+  {"case_id":"l11-block-minors-no-consent","country":"in","llm_score":0.95,"cohort_k":18,"log_retention_days":180,"has_minors":true,"parental_consent_enabled":false,"expected_decision":"block"},
+  {"case_id":"l12-block-both-llm-and-k","country":"in","llm_score":0.40,"cohort_k":3,"log_retention_days":30,"has_minors":true,"parental_consent_enabled":false,"expected_decision":"block"}
+]
