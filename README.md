@@ -1231,6 +1231,14 @@ Run: `PYTHONPATH=. python3 integrations/entity-embed-eval/example.py --cli-modul
 
 ---
 
+## Reusable Agent Registry (`llm_control_plane.reusable_agent_registry`)
+
+`ReusableAgentRegistry` maps versioned `AgentTemplate` definitions to client `DeploymentSpec` rollouts, gating on required integrations, governance controls (`pii_redaction`, `audit_chain`), eval score, p95 latency SLA, and optional `integration_probe` health checks.
+
+Measured via `python3 -m llm_control_plane.reusable_agent_registry`: naive template/eval check scores **2 / 12** -> `ReusableAgentRegistry` scores **12 / 12** (`6 / 6` tests in `tests/test_reusable_agent_registry.py`). Limits: in-memory registry and synchronous probes only; does not deploy cloud containers directly.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
