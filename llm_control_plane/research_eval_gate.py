@@ -182,12 +182,12 @@ def evaluate_research_run(
             passed_cases += 1
 
     total = len(cases)
-    mean_f1 = sum(f1_scores) / total
-    mean_cite = sum(cite_scores) / total
+    mean_f1 = math.fsum(f1_scores) / total
+    mean_cite = math.fsum(cite_scores) / total
     hallu_rate = hallucinations / total
     error_rate = errors / total
     p95_lat = _nearest_rank_p95(latencies)
-    total_cost = sum(costs)
+    total_cost = math.fsum(costs)
     mean_cost = total_cost / total
 
     reasons: list[str] = []
