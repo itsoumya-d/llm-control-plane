@@ -633,6 +633,16 @@ from .governed_qe_release_gate import (
     evaluate_qe_release_gate,
     run_qe_governance_eval_suite,
 )
+from .harness_workshop_eval import (
+    HarnessConfigError,
+    HarnessDependencyError,
+    HarnessEvalResult,
+    HarnessStep,
+    HarnessTrace,
+    WorkshopPolicy,
+    evaluate_harness_trace,
+    run_harness_workshop_eval,
+)
 from .moneybox_forward_deployed_ai_orchestrator import (
     AccountType,
     DeterministicWealthCalculator,
@@ -1386,4 +1396,12 @@ __all__ = [
     "OrchestrationSpec",
     "evaluate_assurance_deployment",
     "run_assurance_eval",
+    "HarnessConfigError",
+    "HarnessDependencyError",
+    "HarnessEvalResult",
+    "HarnessStep",
+    "HarnessTrace",
+    "WorkshopPolicy",
+    "evaluate_harness_trace",
+    "run_harness_workshop_eval",
 ]
