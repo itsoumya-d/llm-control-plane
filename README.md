@@ -1258,6 +1258,18 @@ Run: `python3 integrations/survey-analytics-privacy-runtime/run_example.py --eva
 
 ---
 
+## Multi-Objective Research Eval Gate (`llm_control_plane.research_eval_gate`)
+
+`evaluate_research_run` gates LLM research-agent, entity-resolution, and citation-report runs across five bounds simultaneously: mean entity F1, citation precision against verified sources, forbidden-claim hallucination rate, nearest-rank `p95_latency_ms`, `mean_cost_usd`, and missing/error case rate. `load_jsonl_records` parses JSONL inputs with line-numbered errors.
+
+```bash
+python3 -m llm_control_plane.research_eval_gate && pytest tests/test_research_eval_gate.py -v
+```
+
+Measured on the 12-case fixed suite: naive entity-F1-only gating scores **7 / 12** -> `evaluate_research_run` scores **12 / 12** (`7 / 7` tests passing). Limits: exact normalized ID/claim matching without live embedding similarity or remote LLM judge calls.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
