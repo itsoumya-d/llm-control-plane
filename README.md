@@ -1239,6 +1239,18 @@ Measured via `python3 -m llm_control_plane.reusable_agent_registry`: naive templ
 
 ---
 
+## MCP Tool Bridge (`llm_control_plane.mcp_tool_bridge`)
+
+`McpToolBridge` implements a zero-dependency JSON-RPC 2.0 MCP router (`initialize`, `tools/list`, `tools/call`) that exposes internal tools and APIs to AI agents with scope-based access control, typed parameter validation, per-tool timeout guards, secret-key redaction, and response byte caps.
+
+```bash
+python3 -m llm_control_plane.mcp_tool_bridge && pytest tests/test_mcp_tool_bridge.py -v
+```
+
+Measured on the 12-case fixed eval suite: naive direct dispatch scores **2 / 12** -> `McpToolBridge` scores **12 / 12** (`6 / 6` tests passing). Limits: in-process synchronous handler execution via `ThreadPoolExecutor`; does not run a live stdio/SSE HTTP daemon or enforce OS-level sandboxing.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
