@@ -1270,6 +1270,18 @@ Measured on the 12-case fixed suite: naive entity-F1-only gating scores **7 / 12
 
 ---
 
+## Agent Harness Workshop & Dogfood Evaluator (`llm_control_plane.harness_workshop_eval`)
+
+`evaluate_harness_trace` and `run_harness_workshop_eval` audit agent-harness execution traces against developer best-practice policies (`WorkshopPolicy`): tool allowlists, mandatory verification steps, step count, cumulative latency and cost budgets, API-secret leak detection across step and final outputs, expected substring matching, and deterministic SHA-256 `trace_digest` receipts.
+
+```bash
+python3 -m llm_control_plane.harness_workshop_eval && pytest tests/test_harness_workshop_eval.py -v
+```
+
+Measured on the 12-case fixed suite: substring-only baseline scores **5 / 12 (`0.4167`)** -> `evaluate_harness_trace` scores **12 / 12 (`1.0000`)** in `0.133 ms` (`6 / 6` tests passing, 99% statement coverage). Limits: evaluates recorded traces and synchronous `trace_fetcher` callbacks in-memory without invoking live remote model providers or async tracing brokers.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
