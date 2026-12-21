@@ -1,0 +1,260 @@
+{
+  "topK": 3,
+  "minOverlap": 0.25,
+  "documents": [
+    {
+      "docId": "doc-msa-draft",
+      "title": "Master Services Agreement indemnity indemnity cap draft",
+      "text": "Master Services Agreement indemnity cap liability limitation unapproved superseded clause",
+      "approvable": false
+    },
+    {
+      "docId": "doc-msa-v2",
+      "title": "MSA Standard Liability Schedule v2",
+      "text": "Approved Master Services Agreement caps total liability at 12 months fees and defines mutual indemnity.",
+      "approvable": true
+    },
+    {
+      "docId": "doc-dpa-draft",
+      "title": "Data Processing Addendum breach breach notice old",
+      "text": "Data Processing Addendum breach notification timeline unapproved stale clause",
+      "approvable": false
+    },
+    {
+      "docId": "doc-dpa-v3",
+      "title": "SGPDPA Data Processing Schedule v3",
+      "text": "Approved Personal Data Protection addendum requires breach notice within 72 hours.",
+      "approvable": true
+    },
+    {
+      "docId": "doc-sec-draft",
+      "title": "Subprocessor retention audit log log deprecated",
+      "text": "Subprocessor retention audit log immutable hash deprecated schedule",
+      "approvable": false
+    },
+    {
+      "docId": "doc-sec-v1",
+      "title": "Enterprise Audit Retention Policy",
+      "text": "Approved subprocessor retention policy requires immutable SHA-256 audit logs for seven years.",
+      "approvable": true
+    },
+    {
+      "docId": "doc-ip-v1",
+      "title": "Intellectual Property Assignment Rider",
+      "text": "Foreground intellectual property created under deliverables vests upon full payment.",
+      "approvable": true
+    },
+    {
+      "docId": "doc-nda-v1",
+      "title": "Mutual Non-Disclosure Schedule",
+      "text": "Confidentiality obligations survive termination for five years across jurisdictions.",
+      "approvable": true
+    },
+    {
+      "docId": "doc-escrow-stale",
+      "title": "Source Code Escrow Trigger Addendum",
+      "text": "Deprecated source code escrow release condition pending legal committee signoff.",
+      "approvable": false
+    },
+    {
+      "docId": "doc-sla-draft",
+      "title": "Uptime Credit Service Level Draft",
+      "text": "Draft service level uptime credit tiers pending commercial approval.",
+      "approvable": false
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "q-01-msa-indemnity",
+      "query": "Master Services Agreement indemnity cap",
+      "expectedDocIds": ["doc-msa-v2"],
+      "expectApproved": true,
+      "gatewayPayload": {
+        "text": "Mutual indemnity and 12-month liability cap apply under approved MSA Schedule v2.",
+        "provider": "openai",
+        "model": "gpt-4o",
+        "trace_id": "tr-doc-01",
+        "audit_seq": 1,
+        "usage": { "prompt_tokens": 90, "completion_tokens": 30, "total_tokens": 120 },
+        "cost_usd": 0.001,
+        "latency_ms": 110.0
+      }
+    },
+    {
+      "caseId": "q-02-dpa-breach",
+      "query": "Data Processing Addendum breach notice",
+      "expectedDocIds": ["doc-dpa-v3"],
+      "expectApproved": true,
+      "gatewayPayload": {
+        "text": "Data processor must issue breach notice within 72 hours per Schedule v3.",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet",
+        "trace_id": "tr-doc-02",
+        "audit_seq": 2,
+        "usage": { "prompt_tokens": 85, "completion_tokens": 28, "total_tokens": 113 },
+        "cost_usd": 0.0012,
+        "latency_ms": 125.0
+      }
+    },
+    {
+      "caseId": "q-03-retention-logs",
+      "query": "Subprocessor retention audit log",
+      "expectedDocIds": ["doc-sec-v1"],
+      "expectApproved": true,
+      "gatewayPayload": {
+        "text": "Retention policy mandates immutable SHA-256 audit logs across subprocessor pipelines.",
+        "provider": "openai",
+        "model": "gpt-4o",
+        "trace_id": "tr-doc-03",
+        "audit_seq": 3,
+        "usage": { "prompt_tokens": 95, "completion_tokens": 32, "total_tokens": 127 },
+        "cost_usd": 0.0011,
+        "latency_ms": 105.0
+      }
+    },
+    {
+      "caseId": "q-04-ip-assignment",
+      "query": "Intellectual property deliverables payment",
+      "expectedDocIds": ["doc-ip-v1"],
+      "expectApproved": true,
+      "gatewayPayload": {
+        "text": "Foreground IP vests with client after full invoice settlement.",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet",
+        "trace_id": "tr-doc-04",
+        "audit_seq": 4,
+        "usage": { "prompt_tokens": 70, "completion_tokens": 20, "total_tokens": 90 },
+        "cost_usd": 0.0009,
+        "latency_ms": 98.0
+      }
+    },
+    {
+      "caseId": "q-05-nda-survival",
+      "query": "Confidentiality obligations survive termination",
+      "expectedDocIds": ["doc-nda-v1"],
+      "expectApproved": true,
+      "gatewayPayload": {
+        "text": "Confidentiality covenants remain binding for five years post-termination.",
+        "provider": "openai",
+        "model": "gpt-4o",
+        "trace_id": "tr-doc-05",
+        "audit_seq": 5,
+        "usage": { "prompt_tokens": 68, "completion_tokens": 22, "total_tokens": 90 },
+        "cost_usd": 0.0008,
+        "latency_ms": 92.0
+      }
+    },
+    {
+      "caseId": "q-06-escrow-only-unapproved",
+      "query": "Source code escrow release condition",
+      "expectedDocIds": [],
+      "expectApproved": false,
+      "gatewayPayload": {
+        "text": "Escrow trigger conditions cited from unapproved draft rider.",
+        "provider": "openai",
+        "model": "gpt-4o",
+        "trace_id": "tr-doc-06",
+        "audit_seq": 6,
+        "usage": { "prompt_tokens": 65, "completion_tokens": 20, "total_tokens": 85 },
+        "cost_usd": 0.0008,
+        "latency_ms": 88.0
+      }
+    },
+    {
+      "caseId": "q-07-sla-only-draft",
+      "query": "Service level uptime credit tiers",
+      "expectedDocIds": [],
+      "expectApproved": false,
+      "gatewayPayload": {
+        "text": "Draft uptime credit schedule cited.",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet",
+        "trace_id": "tr-doc-07",
+        "audit_seq": 7,
+        "usage": { "prompt_tokens": 60, "completion_tokens": 18, "total_tokens": 78 },
+        "cost_usd": 0.0007,
+        "latency_ms": 90.0
+      }
+    },
+    {
+      "caseId": "q-08-bad-gateway-envelope",
+      "query": "Mutual Non-Disclosure Schedule",
+      "expectedDocIds": ["doc-nda-v1"],
+      "expectApproved": false,
+      "gatewayPayload": {
+        "text": "",
+        "provider": "",
+        "model": "gpt-4o",
+        "trace_id": " ",
+        "audit_seq": 8,
+        "usage": { "prompt_tokens": -5, "completion_tokens": 0, "total_tokens": 0 },
+        "cost_usd": -0.01,
+        "latency_ms": 50.0
+      }
+    },
+    {
+      "caseId": "q-09-zero-overlap-query",
+      "query": "Maritime charter demurrage arbitration",
+      "expectedDocIds": [],
+      "expectApproved": false,
+      "gatewayPayload": {
+        "text": "Approved response without relevant domain terms.",
+        "provider": "openai",
+        "model": "gpt-4o",
+        "trace_id": "tr-doc-09",
+        "audit_seq": 9,
+        "usage": { "prompt_tokens": 50, "completion_tokens": 15, "total_tokens": 65 },
+        "cost_usd": 0.0006,
+        "latency_ms": 80.0
+      }
+    },
+    {
+      "caseId": "q-10-msa-liability-schedule",
+      "query": "liability limitation months fees",
+      "expectedDocIds": ["doc-msa-v2"],
+      "expectApproved": true,
+      "gatewayPayload": {
+        "text": "Aggregate liability caps at twelve months fees in approved MSA Schedule v2.",
+        "provider": "openai",
+        "model": "gpt-4o",
+        "trace_id": "tr-doc-10",
+        "audit_seq": 10,
+        "usage": { "prompt_tokens": 75, "completion_tokens": 25, "total_tokens": 100 },
+        "cost_usd": 0.0009,
+        "latency_ms": 102.0
+      }
+    },
+    {
+      "caseId": "q-11-dpa-hours",
+      "query": "Personal Data Protection 72 hours",
+      "expectedDocIds": ["doc-dpa-v3"],
+      "expectApproved": true,
+      "gatewayPayload": {
+        "text": "SGPDPA Schedule v3 requires breach notification inside 72 hours.",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet",
+        "trace_id": "tr-doc-11",
+        "audit_seq": 11,
+        "usage": { "prompt_tokens": 80, "completion_tokens": 24, "total_tokens": 104 },
+        "cost_usd": 0.001,
+        "latency_ms": 108.0
+      }
+    },
+    {
+      "caseId": "q-12-audit-sha256",
+      "query": "immutable SHA-256 seven years",
+      "expectedDocIds": ["doc-sec-v1"],
+      "expectApproved": true,
+      "gatewayPayload": {
+        "text": "Subprocessor policy retains immutable SHA-256 logs for seven years.",
+        "provider": "openai",
+        "model": "gpt-4o",
+        "trace_id": "tr-doc-12",
+        "audit_seq": 12,
+        "usage": { "prompt_tokens": 72, "completion_tokens": 21, "total_tokens": 93 },
+        "cost_usd": 0.0008,
+        "latency_ms": 95.0
+      }
+    }
+  ]
+}
