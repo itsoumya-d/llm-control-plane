@@ -1282,6 +1282,18 @@ Measured on the 12-case fixed suite: substring-only baseline scores **5 / 12 (`0
 
 ---
 
+## Document Control API Integration (`integrations/document-control-api`)
+
+Together, `llm-control-plane` and [`document-control-api`](https://github.com/itsoumya-d/document-control-api) retrieve ranked document hits via `POST /retrieval/search`, enforce document version approval via `GET /documents/:id/approval`, and gate response envelopes with `verify_gateway_output`.
+
+```bash
+python3 integrations/document-control-api/example.py && pytest tests/test_document_control_integration.py -v
+```
+
+Measured across the 12-query fixture (`integrations/document-control-api/fixtures/doc_rag_eval.json`): compliance accuracy improves from **8/12 (0.6667, MRR 0.625)** before gating to **12/12 (1.0000, MRR 0.750)** after gating (`5/5` integration tests passing). Limits: default fixture mode uses an in-process HTTP contract server when `--base-url` is omitted rather than connecting to a live PostgreSQL instance.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
