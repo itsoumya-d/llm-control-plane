@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-22T13:08:15.216158+00:00",
+  "updated_at": "2026-12-23T12:50:35.539748+00:00",
   "sources": {
     "anthropic-models": {
       "status": "changed",
       "old_hash": "4b9cb798033ef63ecb4c80327f272c7247a83d73bdfbc1fc14ae8e8012bbecf4",
-      "new_hash": "306c3b6bed347947390870bdb0d1f7b0a036d1f77b1d1173b680ddad36394837",
-      "last_changed": "2026-12-22T13:08:15.216158+00:00",
-      "last_checked": "2026-12-22T13:08:15.216158+00:00"
+      "new_hash": "94799011234241337952ad6c2da1be502101795094683bcff310b5b45e2780c2",
+      "last_changed": "2026-12-23T12:50:35.539748+00:00",
+      "last_checked": "2026-12-23T12:50:35.539748+00:00"
     },
     "openai-models": {
       "status": "changed",
       "old_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
-      "new_hash": "0565c7ac18ae63cc2c7226ba51a479c9b1eafae11cc138511f5b76b106c54904",
-      "last_changed": "2026-12-22T13:08:15.216158+00:00",
-      "last_checked": "2026-12-22T13:08:15.216158+00:00"
+      "new_hash": "6715f972a79636035c2f422e29f015ffeb0a685353656f7b3fa24fe6b551783c",
+      "last_changed": "2026-12-23T12:50:35.539748+00:00",
+      "last_checked": "2026-12-23T12:50:35.539748+00:00"
     },
     "cerebras-specs": {
       "status": "unreachable",
       "error": "<urlopen error [Errno -2] Name or service not known>",
-      "last_checked": "2026-12-22T13:08:15.216158+00:00",
+      "last_checked": "2026-12-23T12:50:35.539748+00:00",
       "last_hash": "8277e0910d750195b448797616e091ad708094b219e24ec14691136b85097de4"
     }
   }
