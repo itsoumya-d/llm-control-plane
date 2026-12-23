@@ -1294,6 +1294,19 @@ Measured across the 12-query fixture (`integrations/document-control-api/fixture
 
 ---
 
+## Governed Change-Approval & Intraday Control Gate (`llm_control_plane.change_approval_gate`)
+
+`ChangeApprovalGate` and `verify_receipt_chain` enforce dual-control review, mandatory clause/source attribution, notional basis-point limits, TTL expiration, intraday halt flags, compliance-probe failure isolation, and SHA-256 hash-chained audit receipts with exact count conservation (`total == approved + rejected + paused`).
+
+```bash
+python3 -m llm_control_plane.change_approval_gate --eval
+pytest tests/test_change_approval_gate.py -v
+```
+
+Measured on the 12-control suite (`evaluate_change_approval_suite`): auto-approve baseline **`0 / 12`** controls checked -> `ChangeApprovalGate` **`12 / 12`** controls checked (`conservation_ok: true`, `7 / 7` tests passing, zero new dependencies). Limits: evaluates in-memory change requests and synchronous `policy_probe` callbacks rather than persisting approvals to a database or live order-management gateway.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
