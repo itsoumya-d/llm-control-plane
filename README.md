@@ -1330,3 +1330,13 @@ Measured on the 12-case fixed suite: always-LLM baseline **`2 / 12`** -> `route_
 ## License
 
 MIT © 2026 Soumya Debnath
+
+## Native core (Rust)
+
+`rust/evaluate_retrieval_and_gate_suite` is the Rust version of `evaluate_retrieval_and_gate_suite` in `integrations/aeo_geo/adapter.py`. It compares unverified keyword ranking against citation-grounded ranking on recall@1 and MRR using only the Rust standard library.
+
+Why native: It runs without a Python runtime, enforces memory safety with `#![forbid(unsafe_code)]`, and reports counter overflows as typed errors.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_retrieval_and_gate_suite.json`, which `scripts/native_fixtures.py` writes by running the original.

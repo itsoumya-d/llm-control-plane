@@ -1,0 +1,417 @@
+{
+  "unit": "evaluate_retrieval_and_gate_suite",
+  "source": "integrations/aeo_geo/adapter.py:evaluate_retrieval_and_gate_suite",
+  "cases": [
+    {
+      "name": "single_verified_match",
+      "args": [
+        [
+          {
+            "query": "rust memory safety",
+            "expected_doc_url": "https://docs.example/rust",
+            "candidates": [
+              {
+                "url": "https://docs.example/other",
+                "title": "Intro",
+                "text": "general guide",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/rust",
+                "title": "Rust",
+                "text": "memory safety",
+                "citation_verified": true
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 1,
+        "baseline_recall_at_1": 1.0,
+        "grounded_recall_at_1": 1.0,
+        "baseline_mrr": 1.0,
+        "grounded_mrr": 1.0
+      }
+    },
+    {
+      "name": "verified_beats_unverified_tie",
+      "args": [
+        [
+          {
+            "query": "api rate limit",
+            "expected_doc_url": "https://docs.example/verified",
+            "candidates": [
+              {
+                "url": "https://docs.example/unverified",
+                "title": "API rate limit",
+                "text": "guide",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/verified",
+                "title": "API rate limit",
+                "text": "guide",
+                "citation_verified": true
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 1,
+        "baseline_recall_at_1": 0.0,
+        "grounded_recall_at_1": 1.0,
+        "baseline_mrr": 0.5,
+        "grounded_mrr": 1.0
+      }
+    },
+    {
+      "name": "two_queries_mixed_mrr",
+      "args": [
+        [
+          {
+            "query": "oauth token refresh",
+            "expected_doc_url": "https://docs.example/oauth",
+            "candidates": [
+              {
+                "url": "https://docs.example/a",
+                "title": "oauth token",
+                "text": "refresh",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/oauth",
+                "title": "oauth token",
+                "text": "refresh",
+                "citation_verified": true
+              }
+            ]
+          },
+          {
+            "query": "webhook retry backoff",
+            "expected_doc_url": "https://docs.example/wh",
+            "candidates": [
+              {
+                "url": "https://docs.example/wh",
+                "title": "webhook",
+                "text": "retry backoff",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/b",
+                "title": "misc",
+                "text": "notes",
+                "citation_verified": false
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 2,
+        "baseline_recall_at_1": 0.5,
+        "grounded_recall_at_1": 1.0,
+        "baseline_mrr": 0.75,
+        "grounded_mrr": 1.0
+      }
+    },
+    {
+      "name": "rank_two_without_verification",
+      "args": [
+        [
+          {
+            "query": "schema migration guide",
+            "expected_doc_url": "https://docs.example/mig",
+            "candidates": [
+              {
+                "url": "https://docs.example/top",
+                "title": "schema migration guide",
+                "text": "",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/mig",
+                "title": "schema guide",
+                "text": "",
+                "citation_verified": false
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 1,
+        "baseline_recall_at_1": 0.0,
+        "grounded_recall_at_1": 0.0,
+        "baseline_mrr": 0.5,
+        "grounded_mrr": 0.5
+      }
+    },
+    {
+      "name": "three_queries_partial_hit",
+      "args": [
+        [
+          {
+            "query": "zero trust rbac",
+            "expected_doc_url": "https://docs.example/rbac",
+            "candidates": [
+              {
+                "url": "https://docs.example/x",
+                "title": "zero trust rbac",
+                "text": "",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/y",
+                "title": "zero trust",
+                "text": "",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/rbac",
+                "title": "rbac",
+                "text": "",
+                "citation_verified": true
+              }
+            ]
+          },
+          {
+            "query": "postgres vacuum",
+            "expected_doc_url": "https://docs.example/pg",
+            "candidates": [
+              {
+                "url": "https://docs.example/pg",
+                "title": "postgres vacuum",
+                "text": "",
+                "citation_verified": true
+              }
+            ]
+          },
+          {
+            "query": "missing topic",
+            "expected_doc_url": "https://docs.example/missing",
+            "candidates": [
+              {
+                "url": "https://docs.example/other",
+                "title": "other",
+                "text": "text",
+                "citation_verified": false
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 3,
+        "baseline_recall_at_1": 0.3333,
+        "grounded_recall_at_1": 0.6667,
+        "baseline_mrr": 0.4444,
+        "grounded_mrr": 0.6667
+      }
+    },
+    {
+      "name": "verified_beats_higher_keyword_score",
+      "args": [
+        [
+          {
+            "query": "deploy canary rollback",
+            "expected_doc_url": "https://docs.example/canary",
+            "candidates": [
+              {
+                "url": "https://docs.example/noise",
+                "title": "deploy canary rollback",
+                "text": "all terms",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/canary",
+                "title": "canary",
+                "text": "ops",
+                "citation_verified": true
+              }
+            ]
+          },
+          {
+            "query": "blue green traffic",
+            "expected_doc_url": "https://docs.example/bg",
+            "candidates": [
+              {
+                "url": "https://docs.example/old",
+                "title": "blue green traffic",
+                "text": "doc",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/bg",
+                "title": "traffic",
+                "text": "ops",
+                "citation_verified": true
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 2,
+        "baseline_recall_at_1": 0.0,
+        "grounded_recall_at_1": 1.0,
+        "baseline_mrr": 0.5,
+        "grounded_mrr": 1.0
+      }
+    },
+    {
+      "name": "empty_queries",
+      "args": [
+        []
+      ],
+      "expected": {
+        "total_queries": 0,
+        "baseline_recall_at_1": 0.0,
+        "grounded_recall_at_1": 0.0,
+        "baseline_mrr": 0.0,
+        "grounded_mrr": 0.0
+      }
+    },
+    {
+      "name": "zero_candidates_in_query",
+      "args": [
+        [
+          {
+            "query": "alert policy",
+            "expected_doc_url": "https://docs.example/a",
+            "candidates": []
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 1,
+        "baseline_recall_at_1": 0.0,
+        "grounded_recall_at_1": 0.0,
+        "baseline_mrr": 0.0,
+        "grounded_mrr": 0.0
+      }
+    },
+    {
+      "name": "limit_five_candidates_expected_last",
+      "args": [
+        [
+          {
+            "query": "k8s pod cpu",
+            "expected_doc_url": "https://docs.example/c5",
+            "candidates": [
+              {
+                "url": "https://docs.example/c1",
+                "title": "k8s pod cpu",
+                "text": "",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/c2",
+                "title": "k8s pod cpu",
+                "text": "",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/c3",
+                "title": "k8s pod cpu",
+                "text": "",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/c4",
+                "title": "k8s pod cpu",
+                "text": "",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/c5",
+                "title": "k8s pod cpu",
+                "text": "",
+                "citation_verified": false
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 1,
+        "baseline_recall_at_1": 0.0,
+        "grounded_recall_at_1": 0.0,
+        "baseline_mrr": 0.2,
+        "grounded_mrr": 0.2
+      }
+    },
+    {
+      "name": "unicode_query_tokens",
+      "args": [
+        [
+          {
+            "query": "café API v2.0 über",
+            "expected_doc_url": "https://docs.example/u",
+            "candidates": [
+              {
+                "url": "https://docs.example/u",
+                "title": "API v2 0",
+                "text": "caf ber",
+                "citation_verified": true
+              },
+              {
+                "url": "https://docs.example/other",
+                "title": "misc",
+                "text": "plain",
+                "citation_verified": false
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 1,
+        "baseline_recall_at_1": 1.0,
+        "grounded_recall_at_1": 1.0,
+        "baseline_mrr": 1.0,
+        "grounded_mrr": 1.0
+      }
+    },
+    {
+      "name": "duplicate_urls_first_match_wins",
+      "args": [
+        [
+          {
+            "query": "audit trail hash",
+            "expected_doc_url": "https://docs.example/dup",
+            "candidates": [
+              {
+                "url": "https://docs.example/dup",
+                "title": "audit",
+                "text": "",
+                "citation_verified": false
+              },
+              {
+                "url": "https://docs.example/dup",
+                "title": "audit trail hash",
+                "text": "",
+                "citation_verified": true
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "total_queries": 1,
+        "baseline_recall_at_1": 1.0,
+        "grounded_recall_at_1": 1.0,
+        "baseline_mrr": 1.0,
+        "grounded_mrr": 1.0
+      }
+    },
+    {
+      "name": "invalid_none_query_list",
+      "args": [
+        null
+      ],
+      "error": "TypeError"
+    }
+  ]
+}
