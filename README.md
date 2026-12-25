@@ -5,11 +5,19 @@
 [![CI](https://github.com/itsoumya-d/llm-control-plane/actions/workflows/ci.yml/badge.svg)](https://github.com/itsoumya-d/llm-control-plane/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 50](https://img.shields.io/badge/tests-539%20passing-brightgreen.svg)](#testing)
+[![Tests: 1160 passing](https://img.shields.io/badge/tests-1160%20passing-brightgreen.svg)](#testing)
 
 Most teams add a second model provider and discover, too late, that nobody owns routing, retries, cost attribution, evaluation, or the audit trail. This project is a compact reference implementation of that missing layer: one Python package that routes model calls, fails over deterministically, enforces per-tenant rate limits, attributes cost, redacts PII, records a tamper-evident audit chain, and runs versioned evaluations with trace-level linkage.
 
 It is built as a reviewable engineering artifact, not a hosted product. The core has **zero runtime dependencies**; FastAPI is an optional adapter.
+
+## Quick Start
+
+```bash
+pip install -e ".[dev]"
+pytest                 # 1,160 passed, 1 skipped on Python 3.11 / 3.12 / 3.13
+python3 eval/run_eval.py --out results/2026-12-19.md
+```
 
 ## Benchmarks & Eval (`results/2026-12-19.md`)
 
