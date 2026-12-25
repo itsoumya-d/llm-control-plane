@@ -1307,6 +1307,18 @@ Measured on the 12-control suite (`evaluate_change_approval_suite`): auto-approv
 
 ---
 
+## Hybrid Deterministic-vs-LLM Workflow Router (`hybrid_workflow_router.py`)
+
+After this, engineers can route incoming automation tasks between deterministic rules and LLM agents—with typed budget caps, schema validation, and fail-closed escalation—using `python3 -m llm_control_plane.hybrid_workflow_router --eval`.
+
+```bash
+python3 -m llm_control_plane.hybrid_workflow_router --eval && pytest tests/test_hybrid_workflow_router.py -v
+```
+
+Measured on the 12-case fixed suite: always-LLM baseline **`2 / 12`** -> `route_workflow_task` **`12 / 12`** (`avoidable_llm_calls: 0`, `unguarded_failures: 0`, `7 / 7` tests passing, stdlib-only). Limits: evaluates rules and synchronous `llm_runner` callbacks in memory; does not invoke live external LLM APIs or persist workflow queues.
+
+---
+
 ## License
 
 MIT © 2026 Soumya Debnath
