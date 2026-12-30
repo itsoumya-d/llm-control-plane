@@ -1346,3 +1346,11 @@ Parity: the Rust code and the original give the same answer on all 12 cases of `
 `llm-control-plane` gates and audits AI support-ticket escalations by invoking [`flux-social`](https://github.com/itsoumya-d/flux-social)'s public `lib/support-escalation.ts` (`triageSupportTicket`) module via Node subprocess with secret redaction and SHA-256 audit chaining (`4/10` baseline -> `10/10` matched on `integrations/flux-social/fixtures/triage_cases.json`).
 Run end to end: `python3 integrations/flux-social/adapter.py --eval --flux-social-dir ../flux-social` (tests: `pytest tests/test_flux_social_integration.py -v`).
 
+---
+
+## Pairwise Response Preference Ledger (`llm_control_plane.pairwise_preference_ledger`)
+
+After this, engineers working with AI coding assistants can validate pairwise response comparisons, detect A/B order-bias conflicts, redact secrets, compute Elo ratings, and export SHA-256 hash-chained JSONL preference records using `python3 -m llm_control_plane.pairwise_preference_ledger --eval`.
+Run tests: `pytest tests/test_pairwise_preference_ledger.py -v`.
+Measured on the fixed 12-case suite (`evaluate_preference_suite`): enum-only baseline **`5 / 12`** cases handled -> `PairwisePreferenceLedger` **`12 / 12`** (`position_bias_conflicts: 1`, `conservation_ok: true`, `audit_valid: true`, `elo_ratings: {"model-alpha": 1514.79, "model-beta": 1485.21}`, `7 / 7` tests passing, zero new dependencies, reuses `llm_control_plane.audit.AuditLog`). Limits: in-memory and JSON files only; no live model calls or remote database persistence.
+
