@@ -1354,3 +1354,11 @@ After this, engineers working with AI coding assistants can validate pairwise re
 Run tests: `pytest tests/test_pairwise_preference_ledger.py -v`.
 Measured on the fixed 12-case suite (`evaluate_preference_suite`): enum-only baseline **`5 / 12`** cases handled -> `PairwisePreferenceLedger` **`12 / 12`** (`position_bias_conflicts: 1`, `conservation_ok: true`, `audit_valid: true`, `elo_ratings: {"model-alpha": 1514.79, "model-beta": 1485.21}`, `7 / 7` tests passing, zero new dependencies, reuses `llm_control_plane.audit.AuditLog`). Limits: in-memory and JSON files only; no live model calls or remote database persistence.
 
+---
+
+## AI Gateway Deployment Hardener (`llm_control_plane.gateway_deployment_hardener`)
+
+After this, platform engineers can validate SaaS, hybrid, and self-hosted AI gateway deployment manifests against 9 hardening controls (digest-pinned image, OIDC/PKCE SSO, TLS 1.2+/internal mTLS, WAF blocking mode, non-wildcard egress allowlist, HTTPS model endpoints, monotonic `api_key <= user <= team <= org` budget caps, PII redaction, and required CI checks) with hash-chained audit receipts using `python3 -m llm_control_plane.gateway_deployment_hardener --eval`.
+Run tests: `pytest tests/test_gateway_deployment_hardener.py -v`.
+Measured on the fixed 12-case suite (`evaluate_hardening_suite`): HTTPS-only baseline **`4 / 12`** cases classified accurately -> `GatewayHardener` **`12 / 12`** (`audit_valid: true`, `7 / 7` tests passing, zero new dependencies, reuses `AuditLog`). Limits: checks normalized JSON manifests offline; does not render Helm charts or query live Kubernetes API servers.
+
