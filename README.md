@@ -1340,3 +1340,9 @@ Why native: It runs without a Python runtime, enforces memory safety with `#![fo
 Run its tests: `cd rust && cargo test --all`
 
 Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_retrieval_and_gate_suite.json`, which `scripts/native_fixtures.py` writes by running the original.
+
+## Integration with `flux-social`
+
+`llm-control-plane` gates and audits AI support-ticket escalations by invoking [`flux-social`](https://github.com/itsoumya-d/flux-social)'s public `lib/support-escalation.ts` (`triageSupportTicket`) module via Node subprocess with secret redaction and SHA-256 audit chaining (`4/10` baseline -> `10/10` matched on `integrations/flux-social/fixtures/triage_cases.json`).
+Run end to end: `python3 integrations/flux-social/adapter.py --eval --flux-social-dir ../flux-social` (tests: `pytest tests/test_flux_social_integration.py -v`).
+
