@@ -1,0 +1,91 @@
+[
+  {
+    "id": "evt-001",
+    "tenantId": "tenant-alpha",
+    "eventType": "invoice.created",
+    "lastError": "upstream timeout",
+    "gatewayOutput": {
+      "text": "Invoice summary verified.",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "trace_id": "tr-001",
+      "usage": {"prompt_tokens": 120, "completion_tokens": 40, "total_tokens": 160},
+      "cost_usd": 0.002,
+      "latency_ms": 140.0,
+      "audit_seq": 1,
+      "redactions": {}
+    }
+  },
+  {
+    "id": "evt-002",
+    "tenantId": "tenant-alpha",
+    "eventType": "order.shipped",
+    "lastError": "transient 503",
+    "gatewayOutput": {
+      "text": "Order shipment confirmed.",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet",
+      "trace_id": "tr-002",
+      "usage": {"prompt_tokens": 90, "completion_tokens": 30, "total_tokens": 120},
+      "cost_usd": 0.003,
+      "latency_ms": 210.0,
+      "audit_seq": 2,
+      "redactions": {}
+    }
+  },
+  {
+    "id": "evt-003",
+    "tenantId": "tenant-beta",
+    "eventType": "refund.issued",
+    "lastError": "rate limited",
+    "gatewayOutput": {
+      "text": "Refund receipt validated.",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "trace_id": "tr-003",
+      "usage": {"prompt_tokens": 60, "completion_tokens": 20, "total_tokens": 80},
+      "cost_usd": 0.001,
+      "latency_ms": 95.0,
+      "audit_seq": 3,
+      "redactions": {}
+    }
+  },
+  {
+    "id": "evt-004",
+    "tenantId": "tenant-beta",
+    "eventType": "payment.failed",
+    "lastError": "auth header Bearer secret12345678 rejected",
+    "gatewayOutput": {
+      "text": "Payment retry note.",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "trace_id": "tr-004",
+      "usage": {"prompt_tokens": 40, "completion_tokens": 15, "total_tokens": 55},
+      "cost_usd": 0.001,
+      "latency_ms": 80.0,
+      "audit_seq": 4,
+      "redactions": {}
+    }
+  },
+  {
+    "id": "evt-005",
+    "tenantId": "tenant-gamma",
+    "eventType": "catalog.sync",
+    "lastError": "corrupt metrics",
+    "gatewayOutput": {
+      "text": "",
+      "provider": "",
+      "model": "gpt-4o-mini",
+      "trace_id": "   ",
+      "usage": {"prompt_tokens": -5, "completion_tokens": -1, "total_tokens": 99},
+      "cost_usd": -0.5,
+      "latency_ms": -10.0
+    }
+  },
+  {
+    "id": "evt-006",
+    "tenantId": "tenant-gamma",
+    "eventType": "inventory.updated",
+    "lastError": "missing output payload"
+  }
+]
