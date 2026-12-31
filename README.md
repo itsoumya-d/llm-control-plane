@@ -1362,3 +1362,7 @@ After this, platform engineers can validate SaaS, hybrid, and self-hosted AI gat
 Run tests: `pytest tests/test_gateway_deployment_hardener.py -v`.
 Measured on the fixed 12-case suite (`evaluate_hardening_suite`): HTTPS-only baseline **`4 / 12`** cases classified accurately -> `GatewayHardener` **`12 / 12`** (`audit_valid: true`, `7 / 7` tests passing, zero new dependencies, reuses `AuditLog`). Limits: checks normalized JSON manifests offline; does not render Helm charts or query live Kubernetes API servers.
 
+
+## `intercoll-repayment-ops` Integration
+
+Connects `llm-control-plane` to `intercoll-repayment-ops` via its public HTTP API (`GET /health`, `GET /api/accounts/{id}`, `POST /api/accounts/{id}/plan`, `GET /api/audit`) so AI-proposed repayment plans are gated on affordability caps and breathing-space status before submission. Run: `python integrations/intercoll-repayment-ops/example.py` (`2/8` baseline -> `8/8` gated on `fixtures/eval_cases.json`).
