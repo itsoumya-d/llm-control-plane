@@ -4,6 +4,7 @@ from __future__ import annotations
 import http.server
 import importlib.util
 import json
+import sys
 import threading
 from pathlib import Path
 from typing import Any, List
@@ -17,6 +18,7 @@ FIXTURE_PATH = REPO_ROOT / "integrations" / "dotnet-enterprise-api" / "fixtures"
 _spec = importlib.util.spec_from_file_location("dotnet_api_adapter", ADAPTER_PATH)
 assert _spec and _spec.loader
 _mod = importlib.util.module_from_spec(_spec)
+sys.modules["dotnet_api_adapter"] = _mod
 _spec.loader.exec_module(_mod)
 
 DotnetBridgeError = _mod.DotnetBridgeError
