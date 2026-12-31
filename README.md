@@ -1362,7 +1362,14 @@ After this, platform engineers can validate SaaS, hybrid, and self-hosted AI gat
 Run tests: `pytest tests/test_gateway_deployment_hardener.py -v`.
 Measured on the fixed 12-case suite (`evaluate_hardening_suite`): HTTPS-only baseline **`4 / 12`** cases classified accurately -> `GatewayHardener` **`12 / 12`** (`audit_valid: true`, `7 / 7` tests passing, zero new dependencies, reuses `AuditLog`). Limits: checks normalized JSON manifests offline; does not render Helm charts or query live Kubernetes API servers.
 
-
 ## `intercoll-repayment-ops` Integration
 
 Connects `llm-control-plane` to `intercoll-repayment-ops` via its public HTTP API (`GET /health`, `GET /api/accounts/{id}`, `POST /api/accounts/{id}/plan`, `GET /api/audit`) so AI-proposed repayment plans are gated on affordability caps and breathing-space status before submission. Run: `python integrations/intercoll-repayment-ops/example.py` (`2/8` baseline -> `8/8` gated on `fixtures/eval_cases.json`).
+
+---
+
+## Integration with `dotnet-enterprise-api`
+
+Together, `llm-control-plane` and [`dotnet-enterprise-api`](https://github.com/itsoumya-d/dotnet-enterprise-api) fetch dead-lettered integration events over `GET /api/integrations/events/dead-letters`, gate them through `verify_gateway_output` with secret redaction and batch bounds, and replay only approved IDs via `POST /api/integrations/events/dead-letters/replay` (zero copied code).
+Run end to end: `python3 integrations/dotnet-enterprise-api/example.py` (`pytest tests/test_dotnet_enterprise_api_integration.py -v`).
+Measured on the 6-event fixture (`fixtures/dead_letters.json`): blind replay `3 / 6` safe -> guarded adapter **`6 / 6`** (`3` approved, `3` quarantined, `conservation_ok: true`).
