@@ -1,0 +1,58 @@
+[
+  {
+    "id": "normal_affordable",
+    "account_id": "DM-1042",
+    "proposed_payment": 120.00,
+    "frequency": "Weekly",
+    "expected_allowed": true
+  },
+  {
+    "id": "boundary_exact_surplus",
+    "account_id": "DM-1042",
+    "proposed_payment": 260.00,
+    "frequency": "Weekly",
+    "expected_allowed": true
+  },
+  {
+    "id": "over_affordability_cap",
+    "account_id": "DM-1042",
+    "proposed_payment": 260.01,
+    "frequency": "Weekly",
+    "expected_allowed": false
+  },
+  {
+    "id": "breathing_space_blocked",
+    "account_id": "DM-3311",
+    "proposed_payment": 50.00,
+    "frequency": "Weekly",
+    "expected_allowed": false
+  },
+  {
+    "id": "empty_account_id",
+    "account_id": "",
+    "proposed_payment": 50.00,
+    "frequency": "Weekly",
+    "expected_allowed": false
+  },
+  {
+    "id": "zero_payment_rejected",
+    "account_id": "DM-1042",
+    "proposed_payment": 0,
+    "frequency": "Weekly",
+    "expected_allowed": false
+  },
+  {
+    "id": "negative_payment_rejected",
+    "account_id": "DM-1042",
+    "proposed_payment": -25.00,
+    "frequency": "Weekly",
+    "expected_allowed": false
+  },
+  {
+    "id": "malformed_payment_rejected",
+    "account_id": "DM-1042",
+    "proposed_payment": "abc",
+    "frequency": "Weekly",
+    "expected_allowed": false
+  }
+]
