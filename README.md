@@ -1373,3 +1373,11 @@ Connects `llm-control-plane` to `intercoll-repayment-ops` via its public HTTP AP
 Together, `llm-control-plane` and [`dotnet-enterprise-api`](https://github.com/itsoumya-d/dotnet-enterprise-api) fetch dead-lettered integration events over `GET /api/integrations/events/dead-letters`, gate them through `verify_gateway_output` with secret redaction and batch bounds, and replay only approved IDs via `POST /api/integrations/events/dead-letters/replay` (zero copied code).
 Run end to end: `python3 integrations/dotnet-enterprise-api/example.py` (`pytest tests/test_dotnet_enterprise_api_integration.py -v`).
 Measured on the 6-event fixture (`fixtures/dead_letters.json`): blind replay `3 / 6` safe -> guarded adapter **`6 / 6`** (`3` approved, `3` quarantined, `conservation_ok: true`).
+
+---
+
+## Rollout Eval Harness (`llm_control_plane.rollout_eval_harness`)
+
+After this, engineers can gate AI feature rollouts by comparing baseline vs candidate execution metrics (pass rate, p95 latency, cost delta, per-case critical/non-critical regressions) with `python3 -m llm_control_plane.rollout_eval_harness` and an order-invariant SHA-256 `decision_digest`.
+Run tests: `pytest tests/test_rollout_eval_harness.py -v`.
+Measured via `python3 -m llm_control_plane.rollout_eval_harness`: always-promote baseline **`1 / 4`** -> gated harness **`4 / 4`** (`7 / 7` tests passing, zero new dependencies). Limits: evaluates offline `CaseExecution` records or injected runner callables; does not trigger live deployment rollbacks or remote model calls.
